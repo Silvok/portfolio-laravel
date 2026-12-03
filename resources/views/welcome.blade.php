@@ -5,251 +5,473 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta
             name="description"
-            content="Portfolio Silva Oktaria Putri, lulusan Teknik Informatika ITERA dengan fokus web development, UI/UX, dashboard monitoring, IoT, data visualization, database, dokumentasi, administrasi, dan project support."
+            content="Portofolio Silva Oktaria Putri, S.Kom. — Software Developer & UI/UX Designer lulusan Teknik Informatika ITERA. Berpengalaman membangun aplikasi web, dashboard monitoring, sistem inspeksi terintegrasi, dan integrasi IoT."
         >
 
-        <title>Silva Oktaria Putri | Portfolio</title>
+        <title>Silva Oktaria Putri, S.Kom. — Software Developer & UI/UX</title>
 
         @fonts
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.17.0/devicon.min.css">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="portfolio-page">
+    <body class="ekizr-body">
         @php
-            $profileImage = asset('documents/silva-oktaria-putri-photo.jpeg');
-            $aboutImage = asset('documents/silva-oktaria-putri-about.jpeg');
+            $profileImage = asset('documents/silva-oktaria-putri-photo.jpeg') . '?v=20261126';
+            $aboutImage = asset('documents/silva-oktaria-putri-about.jpeg') . '?v=20261126';
             $cvUrl = asset('documents/silva-oktaria-putri-cv-2026.pdf');
+            $waUrl = 'https://wa.me/6287825729377?text=' . rawurlencode('Halo Silva, saya telah meninjau website portofolio Anda dan tertarik untuk berdiskusi mengenai peluang kerja / kolaborasi proyek.');
 
             $navItems = [
-                ['label' => 'Home', 'href' => '#home'],
-                ['label' => 'About', 'href' => '#tentang'],
-                ['label' => 'Showcase', 'href' => '#proyek'],
-                ['label' => 'Contact', 'href' => '#kontak'],
+                ['label' => 'Beranda', 'href' => '#home'],
+                ['label' => 'Profil', 'href' => '#tentang'],
+                ['label' => 'Pengalaman', 'href' => '#pengalaman'],
+                ['label' => 'Portofolio', 'href' => '#proyek'],
+                ['label' => 'Kontak', 'href' => '#kontak'],
             ];
 
-            $heroBadges = ['Web Developer', 'UI/UX', 'Dashboard Builder', 'Data Visualization'];
-
-            $stats = [
-                ['value' => '3,32/4,00', 'label' => 'IPK'],
-                ['value' => '2026', 'label' => 'Lulus'],
-                ['value' => '5.000+', 'label' => 'Dokumen dikelola'],
-            ];
-
-            $aboutInfo = [
-                ['label' => 'Lokasi', 'value' => 'Bandar Lampung, Indonesia', 'icon' => 'LO'],
-                ['label' => 'E-mail', 'value' => 'Silvaptr9@gmail.com', 'icon' => 'EM'],
-                ['label' => 'Fokus', 'value' => 'Web, UI/UX, dashboard, data', 'icon' => 'FO'],
-                ['label' => 'Status', 'value' => 'Terbuka untuk peluang kerja', 'icon' => 'ST'],
-            ];
-
-            $strengths = [
-                ['title' => 'Dashboard monitoring terstruktur', 'body' => 'Membangun dashboard, early warning threshold, visualisasi data, dan alur pemantauan yang mudah digunakan.', 'icon' => '01'],
-                ['title' => 'Analisis kebutuhan pengguna', 'body' => 'Terbiasa menerjemahkan kebutuhan pengguna menjadi UI/UX, fitur, basis data, dan dokumentasi sistem.', 'icon' => '02'],
-                ['title' => 'Administrasi dan koordinasi', 'body' => 'Mengelola ribuan dokumen organisasi serta mengoordinasikan administrasi lintas departemen dan divisi.', 'icon' => '03'],
-                ['title' => 'UI/UX yang mudah digunakan', 'body' => 'Menyusun tampilan, alur interaksi, dan penyajian informasi agar aplikasi terasa jelas untuk pengguna.', 'icon' => '04'],
-            ];
+            $heroTechPills = ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'Figma', 'Looker Studio', 'Power Apps'];
 
             $projects = [
                 [
-                    'type' => 'Pengembangan Web',
-                    'year' => '2025 - 2026',
+                    'id' => 'umas-integrated-inspection',
+                    'type' => 'Web Application & Dashboard',
+                    'year' => '2026',
+                    'client' => 'PT Umas Jaya Agrotama',
+                    'title' => 'Sistem Inspeksi Terintegrasi (5R • K3 • GMP)',
+                    'role' => 'Software Developer',
+                    'context' => 'Quality Assurance & Operational Compliance',
+                    'canvasKicker' => 'PT Umas Jaya Agrotama',
+                    'canvasTitle' => 'Inspeksi 5R • K3 • GMP',
+                    'canvasSub' => 'Dashboard Evaluasi Kepatuhan Area',
+                    'body' => 'Aplikasi web pemantauan dan evaluasi kepatuhan yang mengintegrasikan 3 pilar audit industri—5R (Office), K3 (Keselamatan Kerja), dan GMP (Mutu & Higiene)—dilengkapi sinkronisasi data Google Sheets dan matriks evaluasi area.',
+                    'problem' => 'Proses audit kepatuhan lintas standar (5R Office, K3 Keselamatan Kerja, dan GMP Mutu & Higiene) di puluhan area operasional pabrik maupun kantor sulit dipantau secara terpusat apabila masih mengandalkan rekapitulasi spreadsheet terpisah.',
+                    'solution' => 'Membangun aplikasi web Sistem Inspeksi Terintegrasi untuk PT Umas Jaya Agrotama yang menyatukan evaluasi 3 pilar utama (16 Area 5R, 32 Area K3, dan 32 Area GMP), terhubung dengan sinkronisasi data Google Sheets, ringkasan predikat kepatuhan, serta rekomendasi tindakan korektif berbasis PIC area.',
+                    'deliverables' => [
+                        'Perancangan dashboard multi-pilar (Overview Terintegrasi, 5R Office, K3, dan GMP) beserta modul Pemeriksaan Form, Temuan & Koreksi, Riwayat Audit, dan Laporan Ringkas.',
+                        'Integrasi sinkronisasi data otomatis dengan Google Sheets untuk pembaruan skor kepatuhan mingguan.',
+                        'Implementasi fitur Ringkasan Evaluasi Kepatuhan yang menghitung rata-rata gabungan, departemen kinerja tertinggi, dan area prioritas perbaikan.',
+                        'Pengembangan Matriks Evaluasi Kepatuhan Area dilengkapi fitur pencarian, filter area, pemantauan PIC, serta pengelolaan pengguna dan Master Data.',
+                    ],
+                    'impact' => 'Mempermudah tim Quality Assurance PT Umas Jaya Agrotama dalam memantau skor kepatuhan area secara terpusat dan mempercepat tindak lanjut perbaikan temuan audit.',
+                    'tags' => ['Web Application', '5R • K3 • GMP', 'Google Sheets Sync', 'UI/UX'],
+                    'image' => asset('documents/umas-jaya-agrotama-inspection-dashboard.jpg'),
+                    'visualType' => 'laptop-showcase',
+                ],
+                [
+                    'id' => 'umas-hygiene-apd-inspection',
+                    'type' => 'Mobile Inspection Application',
+                    'year' => '2026',
+                    'client' => 'PT Umas Jaya Agrotama',
+                    'title' => 'QA Inspection — Personal Hygiene & APD',
+                    'role' => 'Application Developer',
+                    'context' => 'Divisi Quality Assurance — PT Umas Jaya Agrotama',
+                    'canvasKicker' => 'PT Umas Jaya Agrotama',
+                    'canvasTitle' => 'QA Inspection',
+                    'canvasSub' => 'Personal Hygiene & APD',
+                    'body' => 'Aplikasi inspeksi lapangan berbasis mobile untuk mencatat dan merekapitulasi kepatuhan Personal Hygiene serta pemakaian Alat Pelindung Diri (APD) karyawan, dilengkapi filter laporan dan ekspor PDF/Excel.',
+                    'problem' => 'Pemeriksaan kepatuhan Personal Hygiene dan kelengkapan Alat Pelindung Diri (APD) karyawan lintas departemen membutuhkan pencatatan langsung di lapangan yang cepat serta mudah direkapitulasi oleh tim Quality Assurance.',
+                    'solution' => 'Merancang aplikasi QA Inspection (Personal Hygiene & APD) berorientasi mobile untuk PT Umas Jaya Agrotama yang memudahkan pencatatan inspeksi karyawan, pemantauan status (Total Inspeksi, Sesuai, Tidak Sesuai, Belum Follow Up), pencarian data, serta pengunduhan laporan PDF dan Excel.',
+                    'deliverables' => [
+                        'Perancangan antarmuka (UI/UX) mobile untuk halaman login dan dashboard Laporan Inspeksi.',
+                        'Pengembangan ringkasan metrik inspeksi (Total Inspeksi, Sesuai, Tidak Sesuai, dan Belum Follow Up).',
+                        'Implementasi pencarian nomor inspeksi/nama karyawan serta filter berdasarkan kategori (Hygiene / APD), tanggal, departemen, dan status.',
+                        'Penyediaan fitur Download Laporan (PDF) dan Download Data (Excel) untuk pelaporan rutin Quality Assurance.',
+                    ],
+                    'impact' => 'Mendigitalisasi pencatatan pemeriksaan Personal Hygiene & APD karyawan di lapangan sehingga rekapitulasi laporan audit lebih rapi dan cepat.',
+                    'tags' => ['Mobile Web App', 'Hygiene & APD', 'PDF & Excel Export', 'UI/UX'],
+                    'image' => asset('documents/uja-qa-hygiene-apd-report.png'),
+                    'secondImage' => asset('documents/uja-qa-hygiene-apd-login.png'),
+                    'visualType' => 'dual-phone-showcase',
+                ],
+                [
+                    'id' => 'decanter-monitoring',
+                    'type' => 'Web Dashboard & Early Warning',
+                    'year' => '2025 — 2026',
+                    'client' => 'PT Great Giant Pineapple',
                     'title' => 'Dashboard Monitoring Kondisi Mesin Decanter',
                     'role' => 'Web Developer',
-                    'body' => 'Dashboard monitoring berbasis web dengan peringatan dini berbasis threshold untuk membantu pengguna memantau kondisi mesin secara terstruktur.',
-                    'tags' => ['Dashboard', 'Threshold', 'UI/UX', 'MySQL'],
-                    'preview' => 'monitor',
+                    'context' => 'Sistem Internal Pabrik & Tugas Akhir S1',
+                    'canvasKicker' => 'PT Great Giant Pineapple',
+                    'canvasTitle' => 'Decanter Monitoring',
+                    'canvasSub' => 'Early Warning Threshold System',
+                    'body' => 'Dashboard berbasis web untuk memantau parameter operasional mesin decanter secara terstruktur, dilengkapi peringatan dini berbasis ambang batas (Early Warning Threshold) ketika parameter mesin melewati batas aman.',
+                    'problem' => 'Pemantauan parameter operasional mesin decanter di pabrik memerlukan pengawasan berkala yang terstruktur agar potensi anomali atau parameter yang berada di luar batas aman dapat segera diketahui.',
+                    'solution' => 'Mengembangkan aplikasi web Dashboard Monitoring Kondisi Mesin Decanter dengan fitur Early Warning Threshold yang menandai parameter di luar batas normal, menyajikan grafik tren kondisi mesin, serta menyimpan riwayat data di MySQL.',
+                    'deliverables' => [
+                        'Analisis kebutuhan pengguna di lapangan, perancangan UML, serta desain UI/UX dashboard.',
+                        'Implementasi logika peringatan dini berbasis threshold pada parameter operasional mesin decanter.',
+                        'Perancangan basis data MySQL dan penyajian visualisasi grafik kondisi mesin.',
+                        'Pelaksanaan pengujian fungsional, User Acceptance Testing (UAT), penyempurnaan sistem, dan dokumentasi teknis.',
+                    ],
+                    'impact' => 'Membantu pengguna operasional di PT Great Giant Pineapple memantau kondisi mesin decanter secara terstruktur dan mendeteksi anomali parameter lebih dini.',
+                    'tags' => ['PHP / Laravel', 'MySQL', 'Threshold Alert', 'UAT & Dokumentasi'],
                     'image' => asset('documents/premain-dashboard-screenshot.jpeg'),
+                    'visualType' => 'laptop-showcase',
                 ],
                 [
-                    'type' => 'IoT',
+                    'id' => 'factory-central-dashboard',
+                    'type' => 'Web Portal System',
                     'year' => '2025',
-                    'title' => 'Sistem Monitoring IoT Operasional',
-                    'role' => 'IoT Developer Intern',
-                    'body' => 'Integrasi sensor dengan aplikasi berbasis web agar hasil pembacaan data operasional dapat tampil melalui dashboard.',
-                    'tags' => ['IoT', 'Sensor', 'Web App', 'Dashboard'],
-                    'preview' => 'iot',
-                    'image' => asset('documents/iot-monitoring-device.jpeg'),
-                ],
-                [
-                    'type' => 'Web App & Monitoring',
-                    'year' => '2025',
-                    'title' => 'Sistem Kualitas Udara',
-                    'role' => 'Frontend & UI/UX Developer',
-                    'body' => 'Aplikasi web untuk memantau kualitas udara dan cuaca dengan tampilan ringkas, navigasi sederhana, serta ringkasan prediksi yang mudah dibaca.',
-                    'tags' => ['Air Quality', 'Weather', 'React Vite', 'UI/UX'],
-                    'preview' => 'iot',
-                    'image' => asset('documents/skywise-air-quality-dashboard-clean.jpeg'),
-                ],
-                [
-                    'type' => 'Factory Dashboard',
-                    'year' => '2025',
+                    'client' => 'PT Great Giant Pineapple',
                     'title' => 'Sentralisasi Dashboard Factory',
                     'role' => 'Web Developer',
-                    'body' => 'Dashboard terpusat untuk kebutuhan factory di PT Great Giant Pineapple, dirancang agar data operasional lebih mudah diakses, dipantau, dan dikelola oleh pengguna.',
-                    'tags' => ['Dashboard', 'Factory', 'Data', 'GGP'],
-                    'preview' => 'monitor',
+                    'context' => 'Sistem Internal PT Great Giant Pineapple',
+                    'canvasKicker' => 'PT Great Giant Pineapple',
+                    'canvasTitle' => 'Factory Dashboard',
+                    'canvasSub' => 'Portal Sentralisasi Data Operasional',
+                    'body' => 'Portal dashboard terpusat untuk kebutuhan factory di PT Great Giant Pineapple yang dirancang agar data dan modul operasional lebih mudah diakses serta dipantau oleh pengguna.',
+                    'problem' => 'Modul dan laporan dashboard operasional pabrik tersebar di beberapa akses terpisah, sehingga pengguna memerlukan satu portal pintu masuk yang terorganisir.',
+                    'solution' => 'Membangun portal Sentralisasi Dashboard Factory dengan halaman autentikasi terpadu dan struktur navigasi yang rapi untuk menyatukan akses data operasional.',
+                    'deliverables' => [
+                        'Perancangan UI/UX halaman autentikasi (Login Portal) dan navigasi utama dashboard factory.',
+                        'Pengembangan antarmuka web yang responsif dan selaras dengan identitas visual perusahaan.',
+                        'Integrasi tautan modul dashboard operasional agar mudah dikelola pengguna internal.',
+                        'Pengujian tampilan dan penyusunan dokumentasi penggunaan.',
+                    ],
+                    'impact' => 'Mempermudah pengguna internal di lingkungan factory PT Great Giant Pineapple dalam mengakses berbagai dashboard operasional dari satu portal.',
+                    'tags' => ['Web Portal', 'UI/UX', 'Factory System', 'Frontend & Backend'],
                     'image' => asset('documents/ggf-factory-dashboard-login.png'),
+                    'visualType' => 'laptop-showcase',
                 ],
                 [
+                    'id' => 'iot-operational-monitoring',
+                    'type' => 'IoT & Web Integration',
+                    'year' => '2025',
+                    'client' => 'PT Great Giant Pineapple',
+                    'title' => 'Sistem Monitoring IoT Operasional',
+                    'role' => 'IoT Developer Intern',
+                    'context' => 'Divisi Digital Innovation — PT Great Giant Pineapple',
+                    'canvasKicker' => 'PT Great Giant Pineapple',
+                    'canvasTitle' => 'IoT Monitoring',
+                    'canvasSub' => 'Integrasi Sensor & Dashboard Web',
+                    'body' => 'Integrasi perangkat sensor berbasis Internet of Things (IoT) dengan aplikasi web untuk menampilkan hasil pembacaan data operasional lapangan ke dalam visualisasi dashboard.',
+                    'problem' => 'Kebutuhan pemantauan data operasional lapangan secara otomatis melalui perangkat sensor agar hasil pengukuran dapat langsung dianalisis melalui dashboard web.',
+                    'solution' => 'Mengintegrasikan perangkat sensor IoT dengan aplikasi berbasis web, mengolah data pembacaan sensor, dan menyajikannya dalam bentuk visualisasi grafik bersama tim Digital Innovation.',
+                    'deliverables' => [
+                        'Integrasi perangkat keras sensor IoT dengan aplikasi berbasis web.',
+                        'Pengolahan dan penyajian data pembacaan sensor ke dalam dashboard visual.',
+                        'Pengujian akurasi pembacaan, evaluasi fungsi sistem, dan perbaikan bersama tim Digital Innovation.',
+                        'Penyusunan dokumentasi teknis sistem monitoring IoT.',
+                    ],
+                    'impact' => 'Mendukung pemantauan data operasional berbasis sensor secara lebih terstruktur di Departemen Digital Innovation PT Great Giant Pineapple.',
+                    'tags' => ['IoT', 'Sensor Integration', 'Web Dashboard', 'Dokumentasi'],
+                    'image' => asset('documents/iot-monitoring-device.jpeg'),
+                    'visualType' => 'laptop-showcase',
+                ],
+                [
+                    'id' => 'skywise-air-quality',
+                    'type' => 'Frontend Web Application',
+                    'year' => '2025',
+                    'client' => 'Proyek Pengembangan Web',
+                    'title' => 'SkyWise — Sistem Pemantauan Kualitas Udara',
+                    'role' => 'Frontend & UI/UX Developer',
+                    'context' => 'Aplikasi Web React & Vite',
+                    'canvasKicker' => 'React & Vite Web App',
+                    'canvasTitle' => 'SkyWise',
+                    'canvasSub' => 'Pemantauan Kualitas Udara & Cuaca',
+                    'body' => 'Aplikasi web untuk memantau kualitas udara dan cuaca berbasis React & Vite dengan tampilan ringkas, navigasi sederhana, serta ringkasan prediksi yang mudah dibaca.',
+                    'problem' => 'Informasi indeks kualitas udara (AQI) dan parameter cuaca membutuhkan penyajian visual yang ringkas agar pengguna dapat segera memahami kondisi lingkungan sekitar.',
+                    'solution' => 'Merancang dan membangun antarmuka aplikasi web menggunakan React dan Vite yang menampilkan metrik kualitas udara, indikator warna, dan grafik tren cuaca secara bersih.',
+                    'deliverables' => [
+                        'Perancangan tata letak UI/UX dashboard kualitas udara dan cuaca.',
+                        'Pengembangan komponen frontend menggunakan React.js dan Vite.',
+                        'Penyajian kartu indikator kualitas udara, suhu, kelembapan, serta prediksi harian.',
+                        'Penyesuaian tampilan responsif untuk layar desktop dan mobile.',
+                    ],
+                    'impact' => 'Menghasilkan aplikasi web pemantauan kualitas udara yang informatif, ringan, dan nyaman digunakan.',
+                    'tags' => ['React', 'Vite', 'UI/UX', 'Data Visualization'],
+                    'image' => asset('documents/skywise-air-quality-dashboard-clean.jpeg'),
+                    'visualType' => 'laptop-showcase',
+                ],
+                [
+                    'id' => 'iklimify-mobile-ux',
+                    'type' => 'UI/UX Design',
+                    'year' => '2025',
+                    'client' => 'Proyek Desain UI/UX',
+                    'title' => 'Iklimify — Aplikasi Mobile Kepedulian Iklim',
+                    'role' => 'UI/UX Designer',
+                    'context' => 'Perancangan Antarmuka Aplikasi Mobile (Figma)',
+                    'canvasKicker' => 'Figma Mobile UI/UX',
+                    'canvasTitle' => 'Iklimify',
+                    'canvasSub' => 'Desain Aplikasi Edukasi & Aksi Iklim',
+                    'body' => 'Desain antarmuka aplikasi mobile bertema kepedulian iklim di Figma dengan alur onboarding sederhana, konten edukatif visual, dan ajakan aksi lingkungan yang jelas.',
+                    'problem' => 'Merancang aplikasi edukasi iklim yang memiliki alur pengenalan (onboarding) dan navigasi yang ramah pengguna agar tidak terasa rumit bagi pengguna baru.',
+                    'solution' => 'Menyusun desain antarmuka mobile Iklimify di Figma dengan hierarki visual yang bersih, ilustrasi pendukung, dan pengelompokan fitur aksi lingkungan yang terarah.',
+                    'deliverables' => [
+                        'Perancangan alur pengguna (User Flow) dan struktur navigasi aplikasi mobile.',
+                        'Pembuatan komponen antarmuka, palet warna, dan tipografi di Figma.',
+                        'Desain layar Onboarding, halaman utama kampanye iklim, dan pelacakan aktivitas.',
+                        'Penyusunan prototipe interaktif untuk simulasi pengalaman pengguna.',
+                    ],
+                    'impact' => 'Menyajikan rancangan UI/UX aplikasi bertema lingkungan yang rapi, komunikatif, dan mudah dipahami.',
+                    'tags' => ['Figma', 'Mobile UI/UX', 'Wireframing', 'Prototyping'],
+                    'image' => asset('documents/iklimify-uiux-onboarding.png'),
+                    'cropBack' => 'crop-top',
+                    'cropFront' => 'crop-mid',
+                    'visualType' => 'dual-phone-showcase',
+                ],
+                [
+                    'id' => 'medicare-healthcare-ux',
+                    'type' => 'UI/UX Design',
+                    'year' => '2025',
+                    'client' => 'Proyek Desain UI/UX',
+                    'title' => 'Medicare — Desain Aplikasi Layanan Kesehatan',
+                    'role' => 'UI/UX Designer',
+                    'context' => 'Perancangan Antarmuka Mobile Kesehatan (Figma)',
+                    'body' => 'Desain antarmuka aplikasi kesehatan untuk alur onboarding, pemilihan poli spesialis, pencarian dokter, dan pembuatan janji temu (appointment) yang ramah pengguna.',
+                    'problem' => 'Pengguna layanan kesehatan membutuhkan alur pemesanan konsultasi dokter yang ringkas tanpa harus melewati terlalu banyak tahapan menu.',
+                    'solution' => 'Merancang antarmuka aplikasi Medicare di Figma yang mengelompokkan layanan spesialis medis secara jelas dan mempermudah proses pencarian dokter hingga penjadwalan.',
+                    'deliverables' => [
+                        'Pemetaan alur pengguna dari halaman sambutan hingga pemilihan jadwal dokter.',
+                        'Desain layar utama dengan fitur pengecekan kondisi harian dan daftar kategori spesialis.',
+                        'Desain halaman pencarian dan daftar profil dokter yang bersih.',
+                        'Pengaturan konsistensi warna dan keterbacaan teks untuk kenyamanan pengguna.',
+                    ],
+                    'impact' => 'Menghasilkan rancangan antarmuka aplikasi kesehatan dengan alur interaksi yang sederhana dan jelas.',
+                    'tags' => ['Figma', 'Mobile UI/UX', 'Healthcare App', 'User Flow'],
+                    'image' => asset('documents/medicare-uiux-preview.png'),
+                    'visualType' => 'full-image',
+                ],
+                [
+                    'id' => 'starborne-strife-game',
                     'type' => 'Game Development',
                     'year' => '2025',
+                    'client' => 'Proyek Pengembangan Game',
                     'title' => 'Starborne Strife',
                     'role' => 'Game Developer',
-                    'body' => 'Project pembuatan game bertema luar angkasa dengan fokus pada alur permainan, visual interface, dan pengalaman bermain yang interaktif.',
-                    'tags' => ['Game', 'UI/UX', 'Gameplay', 'Interactive'],
-                    'preview' => 'game',
-                ],
-                [
-                    'type' => 'UI/UX Design',
-                    'year' => '2025',
-                    'title' => 'Iklimify',
-                    'role' => 'UI/UX Designer',
-                    'body' => 'Desain antarmuka mobile app bertema kepedulian iklim dengan onboarding yang sederhana, visual edukatif, dan ajakan aksi yang jelas untuk pengguna.',
-                    'tags' => ['UI/UX', 'Mobile App', 'Figma', 'Climate'],
-                    'preview' => 'portfolio',
-                    'image' => asset('documents/iklimify-uiux-onboarding.png'),
-                    'imageMode' => 'app-preview',
-                ],
-                [
-                    'type' => 'UI/UX Design',
-                    'year' => '2025',
-                    'title' => 'Medicare',
-                    'role' => 'UI/UX Designer',
-                    'body' => 'Desain antarmuka aplikasi kesehatan untuk onboarding, pemilihan layanan medis, pencarian dokter, dan appointment dengan alur yang sederhana serta ramah pengguna.',
-                    'tags' => ['UI/UX', 'Mobile App', 'Healthcare', 'Figma'],
-                    'preview' => 'portfolio',
-                    'imageMode' => 'app-preview-healthcare',
+                    'context' => 'Pengembangan Game Interaktif & Antarmuka',
+                    'body' => 'Proyek pembuatan gim bertema luar angkasa dengan fokus pada logika alur permainan (gameplay), antarmuka visual (HUD), dan pengalaman interaksi pengguna.',
+                    'problem' => 'Menggabungkan logika pergerakan permainan yang responsif dengan tampilan indikator status pemain yang tetap jelas dilihat selama permainan berlangsung.',
+                    'solution' => 'Mengembangkan mekanika permainan bertema luar angkasa yang terstruktur serta merancang antarmuka layar permainan (skor, status energi, dan menu) yang rapi.',
+                    'deliverables' => [
+                        'Perancangan konsep aturan permainan, sistem skor, dan alur level.',
+                        'Pembuatan elemen visual antarmuka (HUD) dan layar navigasi gim.',
+                        'Implementasi logika kontrol pemain dan interaksi objek di dalam gim.',
+                        'Pengujian jalannya permainan untuk memastikan kontrol berfungsi baik.',
+                    ],
+                    'impact' => 'Melatih kemampuan logika pemrograman interaktif, pengelolaan state, dan desain antarmuka visual.',
+                    'tags' => ['Game Development', 'Interactive UI', 'Gameplay Logic'],
+                    'image' => asset('documents/starborne-strife-preview.png'),
+                    'visualType' => 'full-image',
                 ],
             ];
 
             $certificates = [
                 [
-                    'title' => 'Sertifikat PPLK',
-                    'issuer' => 'Institut Teknologi Sumatera',
-                    'year' => '2026',
-                    'body' => 'Sertifikat kegiatan PPLK sebagai pendukung pengalaman organisasi, adaptasi lingkungan kampus, dan keterlibatan kegiatan kemahasiswaan.',
-                    'accent' => 'PL',
-                    'url' => asset('documents/sertifikat-pplk-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-pplk-silva-oktaria-putri.png'),
-                ],
-                [
-                    'title' => 'Staff Kaderisasi',
-                    'issuer' => 'HMIF ITERA',
-                    'year' => '2023',
-                    'body' => 'Sertifikat pengalaman organisasi sebagai staff kaderisasi dengan fokus dukungan kegiatan, koordinasi, dan pelaksanaan program mahasiswa.',
-                    'accent' => 'KD',
-                    'url' => asset('documents/sertifikat-staff-kaderisasi-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-staff-kaderisasi-silva-oktaria-putri.png'),
-                ],
-                [
-                    'title' => 'Pembicara Materi SIDANG',
-                    'issuer' => 'HMIF ITERA',
-                    'year' => '2025',
-                    'body' => 'Sertifikat sebagai pembicara materi SIDANG pada kegiatan Himpunan Mahasiswa Informatika ITERA.',
-                    'accent' => 'SD',
-                    'url' => asset('documents/sertifikat-pembicara-sidang-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-pembicara-sidang-silva-oktaria-putri.png'),
-                ],
-                [
                     'title' => 'Mahasiswa Termuda ke-3 Fakultas Teknologi Industri',
-                    'issuer' => 'Yudisium FTI ITERA',
-                    'year' => '2026',
-                    'body' => 'Pencapaian sebagai mahasiswa termuda ke-3 dari sekitar 400 peserta pada Yudisium Fakultas Teknologi Industri ITERA.',
-                    'accent' => 'TR',
+                    'issuer' => 'Yudisium FTI — Institut Teknologi Sumatera',
+                    'year' => 'Juni 2026',
+                    'badge' => 'Penghargaan Akademik',
                     'url' => asset('documents/sertifikat-mahasiswa-termuda-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-mahasiswa-termuda-silva-oktaria-putri.png'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-mahasiswa-termuda-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
                 [
-                    'title' => 'Asisten Praktikum Komputer dan Pengembangan Perangkat Lunak',
+                    'title' => 'Asisten Praktikum Komputer & Pengembangan Perangkat Lunak',
                     'issuer' => 'Institut Teknologi Sumatera',
                     'year' => '2024',
-                    'body' => 'Sertifikat pengalaman sebagai asisten praktikum dalam mendampingi pembelajaran, evaluasi tugas, dan koordinasi kegiatan praktikum.',
-                    'accent' => 'AP',
+                    'badge' => 'Asisten Laboratorium',
                     'url' => asset('documents/sertifikat-asisten-praktikum-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-asisten-praktikum-silva-oktaria-putri.png'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-asisten-praktikum-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
                 [
-                    'title' => 'Data Analysis',
+                    'title' => 'Data Analysis & Looker Data Studio II',
                     'issuer' => 'MySkill',
-                    'year' => '2026',
-                    'body' => 'Sertifikat pembelajaran data analysis sebagai pendukung kemampuan membaca, mengolah, dan menyajikan informasi berbasis data.',
-                    'accent' => 'DA',
+                    'year' => 'Juli 2026',
+                    'badge' => 'Visualisasi Data',
                     'url' => asset('documents/sertifikat-data-analysis-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-data-analysis-silva-oktaria-putri.png'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-data-analysis-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
                 [
-                    'title' => 'Basic Formula Excel',
+                    'title' => 'Basic Formula in Microsoft Excel',
                     'issuer' => 'MySkill',
-                    'year' => '2026',
-                    'body' => 'Sertifikat dasar penggunaan formula Microsoft Excel untuk pengolahan data, rekapitulasi, dan kebutuhan administrasi.',
-                    'accent' => 'XL',
+                    'year' => 'Juli 2026',
+                    'badge' => 'Pengolahan Data',
                     'url' => asset('documents/sertifikat-basic-formula-excel-silva-oktaria-putri.pdf'),
-                    'previewImage' => asset('documents/certificate-previews/sertifikat-basic-formula-excel-silva-oktaria-putri.png'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-basic-formula-excel-silva-oktaria-putri.png') . '?v=cropped2',
+                ],
+                [
+                    'title' => 'Problem Solving & Decision Making',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Pelatihan Industri',
+                    'url' => asset('documents/sertifikat-ggf-problem-solving-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-problem-solving-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'Dasar Keselamatan dan Kesehatan Kerja (K3)',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Standar K3 Industri',
+                    'url' => asset('documents/sertifikat-ggf-dasar-k3-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-dasar-k3-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => '5R Dasar — Operational Workplace Standard',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Standar 5R Industri',
+                    'url' => asset('documents/sertifikat-ggf-5r-dasar-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-5r-dasar-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'Assertive Communication',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Komunikasi Profesional',
+                    'url' => asset('documents/sertifikat-ggf-assertive-communication-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-assertive-communication-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'GGF Corporate Values',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Budaya Kerja Industri',
+                    'url' => asset('documents/sertifikat-ggf-values-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-values-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'GGF Company Profile',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Pengenalan Korporat',
+                    'url' => asset('documents/sertifikat-ggf-company-profile-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-company-profile-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'Perjanjian Kerja Bersama',
+                    'issuer' => 'Great Giant Foods (GGF)',
+                    'year' => 'Agustus 2026',
+                    'badge' => 'Kepatuhan Korporat',
+                    'url' => asset('documents/sertifikat-ggf-perjanjian-kerja-bersama-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-ggf-perjanjian-kerja-bersama-silva-oktaria-putri.png'),
+                ],
+                [
+                    'title' => 'Pembicara Materi Sidang Organisasi',
+                    'issuer' => 'HMIF ITERA',
+                    'year' => 'November 2025',
+                    'badge' => 'Narasumber Pelatihan',
+                    'url' => asset('documents/sertifikat-pembicara-sidang-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-pembicara-sidang-silva-oktaria-putri.png') . '?v=cropped2',
+                ],
+                [
+                    'title' => 'Staff Divisi Kaderisasi HMIF ITERA',
+                    'issuer' => 'HMIF ITERA',
+                    'year' => '2024 — 2025',
+                    'badge' => 'Pengalaman Organisasi',
+                    'url' => asset('documents/sertifikat-staff-kaderisasi-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-staff-kaderisasi-silva-oktaria-putri.png') . '?v=cropped2',
+                ],
+                [
+                    'title' => 'Panitia PPLK Institut Teknologi Sumatera',
+                    'issuer' => 'Institut Teknologi Sumatera',
+                    'year' => '2023 — 2024',
+                    'badge' => 'Kepanitiaan Kampus',
+                    'url' => asset('documents/sertifikat-pplk-silva-oktaria-putri.pdf'),
+                    'previewImage' => asset('documents/certificate-previews/sertifikat-pplk-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
             ];
 
             $techStack = [
-                ['name' => 'HTML', 'category' => 'Frontend', 'iconClass' => 'devicon-html5-plain colored'],
-                ['name' => 'CSS', 'category' => 'Frontend', 'iconClass' => 'devicon-css3-plain colored'],
+                ['name' => 'HTML5', 'category' => 'Frontend', 'iconClass' => 'devicon-html5-plain colored'],
+                ['name' => 'CSS3', 'category' => 'Frontend', 'iconClass' => 'devicon-css3-plain colored'],
                 ['name' => 'JavaScript', 'category' => 'Frontend', 'iconClass' => 'devicon-javascript-plain colored'],
                 ['name' => 'PHP', 'category' => 'Backend', 'iconClass' => 'devicon-php-plain colored'],
                 ['name' => 'Laravel', 'category' => 'Framework', 'iconClass' => 'devicon-laravel-original colored'],
-                ['name' => 'Python', 'category' => 'Programming', 'iconClass' => 'devicon-python-plain colored'],
                 ['name' => 'MySQL', 'category' => 'Database', 'iconClass' => 'devicon-mysql-original colored'],
-                ['name' => 'Figma', 'category' => 'UI/UX', 'iconClass' => 'devicon-figma-plain colored'],
-                ['name' => 'Git', 'category' => 'Tools', 'iconClass' => 'devicon-git-plain colored'],
-                ['name' => 'VS Code', 'category' => 'Tools', 'iconClass' => 'devicon-vscode-plain colored'],
-                ['name' => 'Looker Studio', 'category' => 'Data Visualization', 'logoText' => 'L', 'tone' => 'looker'],
-                ['name' => 'Microsoft Excel', 'category' => 'Data', 'logoText' => 'X', 'tone' => 'excel'],
-                ['name' => 'Power Apps', 'category' => 'Low-code', 'logoText' => 'P', 'tone' => 'power'],
-                ['name' => 'SharePoint', 'category' => 'Collaboration', 'logoText' => 'S', 'tone' => 'sharepoint'],
+                ['name' => 'Python', 'category' => 'Programming', 'iconClass' => 'devicon-python-plain colored'],
+                ['name' => 'Figma', 'category' => 'UI/UX Design', 'iconClass' => 'devicon-figma-plain colored'],
+                ['name' => 'Looker Studio', 'category' => 'Visualisasi Data', 'svgIcon' => 'looker'],
+                ['name' => 'Power Apps', 'category' => 'Low-Code App', 'svgIcon' => 'powerapps'],
+                ['name' => 'SharePoint', 'category' => 'Manajemen Dokumen', 'svgIcon' => 'sharepoint'],
+                ['name' => 'Microsoft Excel', 'category' => 'Pengolahan Data', 'svgIcon' => 'excel'],
+                ['name' => 'Git & GitHub', 'category' => 'Version Control', 'iconClass' => 'devicon-git-plain colored'],
+                ['name' => 'VS Code', 'category' => 'Code Editor', 'iconClass' => 'devicon-vscode-plain colored'],
             ];
 
             $experiences = [
                 [
-                    'period' => 'Oktober 2025 - Februari 2026',
-                    'title' => 'Web Developer',
-                    'company' => 'PT Great Giant Pineapple',
-                    'body' => 'Mengembangkan dashboard monitoring kondisi mesin decanter berbasis web, menerapkan early warning threshold, melakukan analisis kebutuhan, perancangan UI/UX, pengelolaan basis data, visualisasi data, pengujian, penyempurnaan, dan dokumentasi sistem.',
+                    'period' => 'Agu 2026 — Sekarang',
+                    'badge' => 'Digitalisasi Sistem QA',
+                    'role' => 'Quality Assurance Digitalization & Application Developer',
+                    'company' => 'PT Umas Jaya Agrotama — Divisi Quality Assurance',
+                    'summary' => 'Memimpin siklus digitalisasi sistem operasional Quality Assurance (Inspeksi, Audit, CAPA, NCR, Complaint, KPI, & 5R) berbasis ekosistem Microsoft 365, Power Platform, dan aplikasi web.',
+                    'bullets' => [
+                        'Mengidentifikasi kebutuhan digitalisasi form operasional QA (Inspeksi, Audit, CAPA, NCR, Complaint, KPI, & 5R) serta menyusun roadmap pengembangan aplikasi.',
+                        'Merancang arsitektur database terstruktur (skema tabel, relasi data, standarisasi format, dan pengaturan hak akses pengguna/RBAC) yang terintegrasi dengan Microsoft Power Apps, SharePoint, Excel Online, dan Power Automate.',
+                        'Mengembangkan aplikasi dan dashboard monitoring QA terintegrasi dilengkapi validasi input data untuk menjamin keakuratan, kelengkapan, dan konsistensi data audit.',
+                        'Melaksanakan Functional Testing, evaluasi berkala (progress review), penyempurnaan sistem (final improvement), serta memimpin pelatihan dan pendampingan pengguna (user training & adoption) hingga sistem terimplementasi penuh.',
+                    ],
+                    'tags' => ['Microsoft Power Apps', 'SharePoint', 'Power Automate', 'QA Digitalization', 'Database & Dashboard', 'UAT & User Training'],
                 ],
                 [
-                    'period' => 'Juni 2025 - Juli 2025',
-                    'title' => 'IoT Developer Intern',
-                    'company' => 'PT Great Giant Pineapple',
-                    'body' => 'Mengembangkan sistem monitoring berbasis IoT, mengintegrasikan sensor dengan aplikasi web, menyajikan data sensor dalam dashboard, serta melakukan pengujian dan dokumentasi bersama tim Digital Innovation.',
+                    'period' => 'Okt 2025 — Feb 2026',
+                    'badge' => 'Pengembangan Sistem Web',
+                    'role' => 'Web Developer',
+                    'company' => 'PT Great Giant Pineapple — Lampung Tengah',
+                    'summary' => 'Mengembangkan aplikasi web Dashboard Monitoring Kondisi Mesin Decanter dengan fitur peringatan dini berbasis threshold.',
+                    'bullets' => [
+                        'Melakukan analisis kebutuhan pengguna, perancangan UI/UX, pengembangan fitur, dan pengelolaan basis data MySQL.',
+                        'Menerapkan sistem peringatan dini berbasis threshold ketika parameter mesin berada di luar batas yang ditentukan.',
+                        'Menyajikan visualisasi data kondisi mesin agar mudah dipantau secara terstruktur oleh tim operasional.',
+                        'Melakukan pengujian fungsional, User Acceptance Testing (UAT), perbaikan, serta penyusunan dokumentasi sistem.',
+                    ],
+                    'tags' => ['PHP / Laravel', 'MySQL', 'Threshold Alert', 'UI/UX', 'UAT & Dokumentasi'],
                 ],
                 [
-                    'period' => 'Agustus 2023 - Mei 2024',
-                    'title' => 'Asisten Praktikum Komputer dan Pengembangan Perangkat Lunak',
-                    'company' => 'Institut Teknologi Sumatera',
-                    'body' => 'Mendampingi praktikum, menjelaskan materi, membantu mahasiswa menyelesaikan kendala pemrograman, mengevaluasi tugas, dan berkoordinasi dengan dosen serta tim asisten agar kegiatan berjalan sesuai jadwal.',
+                    'period' => 'Jun 2025 — Jul 2025',
+                    'badge' => 'Magang Industri',
+                    'role' => 'IoT Developer Intern',
+                    'company' => 'PT Great Giant Pineapple — Divisi Digital Innovation',
+                    'summary' => 'Mengembangkan sistem pemantauan data operasional berbasis Internet of Things (IoT) yang terintegrasi dengan dashboard web.',
+                    'bullets' => [
+                        'Mengintegrasikan perangkat sensor dengan aplikasi berbasis web agar hasil pembacaan data dapat tampil melalui dashboard.',
+                        'Mengolah dan menyajikan data sensor ke dalam bentuk visualisasi untuk membantu proses analisis dan monitoring.',
+                        'Melakukan pengujian, dokumentasi, serta penyempurnaan sistem bersama tim Digital Innovation.',
+                    ],
+                    'tags' => ['IoT Integration', 'Sensor Data', 'Web Dashboard', 'Dokumentasi Sistem'],
+                ],
+                [
+                    'period' => 'Agu 2023 — Mei 2024',
+                    'badge' => 'Akademik & Laboratorium',
+                    'role' => 'Asisten Praktikum Komputer & Pengembangan Perangkat Lunak',
+                    'company' => 'Institut Teknologi Sumatera (ITERA) — Lampung Selatan',
+                    'summary' => 'Mendampingi pelaksanaan praktikum komputer dan pengembangan perangkat lunak bagi sekitar 50 mahasiswa.',
+                    'bullets' => [
+                        'Memberikan penjelasan materi teknis serta membantu mahasiswa menyelesaikan kendala pemrograman dan pengolahan data selama praktikum.',
+                        'Memeriksa dan mengevaluasi tugas praktikum berdasarkan ketentuan pembelajaran serta berkoordinasi dengan dosen pengampu.',
+                    ],
+                    'tags' => ['Rekayasa Perangkat Lunak', 'Asistensi Teknis', 'Evaluasi Tugas', 'Koordinasi Tim'],
                 ],
             ];
 
             $organizations = [
                 [
-                    'period' => 'Maret 2025 - Mei 2026',
-                    'title' => 'Sekretaris Umum',
-                    'company' => 'Himpunan Mahasiswa Informatika ITERA',
-                    'body' => 'Mengelola arsip, notulen, surat, dan koordinasi administrasi lintas departemen selama satu periode kepengurusan.',
-                    'metric' => '5.000+ dokumen dikelola',
-                    'skills' => ['Documentation', 'Coordination', 'Data Management'],
-                ],
-                [
-                    'period' => 'Agustus 2023 - Desember 2023',
-                    'title' => 'Staff Kaderisasi',
-                    'company' => 'Himpunan Mahasiswa Informatika ITERA',
-                    'body' => 'Mendukung perencanaan kegiatan, pembagian tugas, workshop, jadwal, dan koordinasi pelaksanaan program kaderisasi.',
-                    'metric' => '200+ peserta kegiatan',
-                    'skills' => ['Teamwork', 'Event Support', 'Communication'],
+                    'period' => 'Mar 2025 — Mei 2026',
+                    'role' => 'Sekretaris Umum (Administration & Operational Coordinator)',
+                    'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
+                    'metric' => '5.000+ Dokumen Dikelola',
+                    'body' => 'Mengelola, memeriksa, dan mengarsipkan sekitar 5.000 dokumen organisasi (surat-menyurat, notulen, proposal, laporan kegiatan) serta mengoordinasikan ketertiban administrasi lintas 5 departemen dan 16 divisi.',
                 ],
                 [
                     'period' => 'November 2024',
-                    'title' => 'Sekretaris Umum Informatics Goes to TPB',
-                    'company' => 'Himpunan Mahasiswa Informatika ITERA',
-                    'body' => 'Menangani administrasi kegiatan pengenalan program studi, termasuk surat, dokumen, notulen, rekap informasi, dan laporan.',
-                    'metric' => '260+ mahasiswa baru',
-                    'skills' => ['Report Writing', 'Administration', 'Planning'],
+                    'role' => 'Sekretaris Umum — Informatics Goes to TPB',
+                    'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
+                    'metric' => '260+ Mahasiswa Baru',
+                    'body' => 'Mengelola administrasi kegiatan penyambutan dan pengenalan program studi bagi sekitar 260 mahasiswa baru Teknik Informatika, meliputi persuratan, notulen rapat, rekapitulasi informasi, dan laporan akhir.',
+                ],
+                [
+                    'period' => 'Nov 2023 — Mei 2024',
+                    'role' => 'Kepala Divisi Manajemen Acara — Musyawarah Besar',
+                    'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
+                    'metric' => 'Koordinasi Acara',
+                    'body' => 'Merancang jadwal kegiatan, mengatur alur jalannya sidang permusyawaratan, dan mengoordinasikan tim operasional di lapangan.',
+                ],
+                [
+                    'period' => 'Agu 2023 — Des 2023',
+                    'role' => 'Staff Kaderisasi',
+                    'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
+                    'metric' => '200+ Peserta Kegiatan',
+                    'body' => 'Mendukung perencanaan dan pelaksanaan program kaderisasi bagi sekitar 200 mahasiswa baru, termasuk penyusunan jadwal, pembagian tugas, dan koordinasi pelatihan/workshop.',
                 ],
             ];
         @endphp
@@ -257,307 +479,266 @@
         <a class="skip-link" href="#konten">Lewati ke konten utama</a>
         <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-        <aside class="quick-rail" aria-label="Akses cepat">
-            <div class="rail-signal" title="Portfolio Silva">
-                <span aria-hidden="true"></span>
-            </div>
-            <a href="https://github.com/Silvok" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.05-.85 1.65-.18.6-.23 1.23-.15 1.85v4"></path>
-                    <path d="M9 18c-4.5 2-5-2-7-2"></path>
-                </svg>
-            </a>
-            <a href="mailto:Silvaptr9@gmail.com" aria-label="Kirim email" title="Email">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"></path>
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                </svg>
-            </a>
-            <a href="#proyek" aria-label="Lihat proyek" title="Project">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m18 16 4-4-4-4"></path>
-                    <path d="m6 8-4 4 4 4"></path>
-                    <path d="m14.5 4-5 16"></path>
-                </svg>
-            </a>
-        </aside>
+        <!-- Subtle Background Grid -->
+        <div class="ambient-canvas" aria-hidden="true">
+            <div class="glow-orb orb-blue"></div>
+            <div class="grid-overlay"></div>
+        </div>
 
-        <header class="site-header" data-site-header>
-            <a class="brand" href="#home" aria-label="Kembali ke beranda Silva Oktaria Putri">
-                <span class="brand-mark" aria-hidden="true">&gt;_</span>
-                <span class="brand-text">Silva<span>Portfolio</span></span>
-            </a>
-
-            <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span class="sr-only">Buka navigasi</span>
-            </button>
-
-            <nav class="site-nav" id="site-nav" data-site-nav aria-label="Navigasi utama">
-                @foreach ($navItems as $item)
-                    <a href="{{ $item['href'] }}" class="{{ $loop->first ? 'is-active' : '' }}" data-nav-link>{{ $item['label'] }}</a>
-                @endforeach
-            </nav>
-
-            <div class="header-actions" aria-label="Aksi cepat">
-                <a class="hire-button" href="#kontak">
-                    <span aria-hidden="true">&#9889;</span>
-                    Hire Me
+        <!-- Sticky Top Navigation -->
+        <header class="ek-navbar" data-site-header>
+            <div class="ek-container ek-nav-inner">
+                <a class="ek-brand" href="#home">
+                    <span class="ek-brand-gradient">Silva</span> Oktaria Putri
                 </a>
+
+                <button class="ek-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span class="sr-only">Buka navigasi</span>
+                </button>
+
+                <nav class="ek-nav-links" id="site-nav" data-site-nav aria-label="Navigasi Utama">
+                    @foreach ($navItems as $item)
+                        <a href="{{ $item['href'] }}" class="{{ $loop->first ? 'is-active' : '' }}" data-nav-link>
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+                </nav>
             </div>
         </header>
 
         <main id="konten">
-            <section class="hero section-observe" id="home">
-                <div class="hero-copy">
-                    <p class="eyebrow"><span aria-hidden="true"></span> Available for Hire</p>
-                    <h1>Hi, I'm <span>Silva Oktaria Putri</span></h1>
-                    <p class="hero-role">Web Developer & UI/UX enthusiast yang fokus membangun dashboard, tampilan web, dan alur data yang rapi, mudah dipahami, dan nyaman digunakan.</p>
+            <!-- ============================================================
+                 1. HERO SECTION
+                 ============================================================ -->
+            <section class="ek-hero section-observe" id="home">
+                <div class="ek-container ek-hero-grid">
+                    <div class="ek-hero-left">
+                        <div class="ek-badge-glow reveal-up">
+                            <span class="ek-status-dot" aria-hidden="true"></span>
+                            <span>S1 Teknik Informatika ITERA &bull; Terbuka untuk Peluang Kerja</span>
+                        </div>
 
-                    <div class="hero-badges" aria-label="Fokus utama">
-                        @foreach ($heroBadges as $badge)
-                            <span>{{ $badge }}</span>
-                        @endforeach
+                        <h1 class="ek-hero-title reveal-up">
+                            Software<br>
+                            <span class="ek-gradient-text">Developer</span>
+                        </h1>
+
+                        <p class="ek-typing-row reveal-up">
+                            <span class="ek-typing-text">Web &amp; Dashboard Systems &bull; UI/UX Design &bull; IoT &amp; Dokumentasi Sistem</span>
+                        </p>
+
+                        <p class="ek-hero-desc reveal-up">
+                            Berpengalaman merancang dan mengembangkan aplikasi berbasis web, <strong>dashboard monitoring operasional</strong>, serta sistem evaluasi kepatuhan di lingkungan industri. Terbiasa menangani analisis kebutuhan pengguna, perancangan UI/UX, pengelolaan basis data MySQL, pengujian (UAT), hingga dokumentasi sistem.
+                        </p>
+
+                        <div class="ek-tech-pills reveal-up" aria-label="Keahlian Teknologi">
+                            @foreach ($heroTechPills as $pill)
+                                <span>{{ $pill }}</span>
+                            @endforeach
+                        </div>
+
+                        <div class="ek-hero-buttons reveal-up">
+                            <a class="ek-btn ek-btn-glow" href="#proyek">
+                                <span>Lihat Proyek</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                            <a class="ek-btn ek-btn-glass" href="{{ $cvUrl }}" target="_blank" rel="noopener">
+                                <span>Unduh CV (PDF)</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                            </a>
+                        </div>
+
+                        <div class="ek-social-icons reveal-up" aria-label="Tautan Kontak">
+                            <a href="https://github.com/Silvok" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub: github.com/Silvok">
+                                <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.05-.85 1.65-.18.6-.23 1.23-.15 1.85v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg>
+                            </a>
+                            <a href="{{ $waUrl }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp: +62 878-2572-9377">
+                                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </a>
+                            <a href="mailto:Silvaptr9@gmail.com" aria-label="Email" title="Email: Silvaptr9@gmail.com">
+                                <svg viewBox="0 0 24 24"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="hero-actions" aria-label="Aksi utama">
-                        <a class="button button-primary" href="#proyek">View Work <span aria-hidden="true">-&gt;</span></a>
-                        <a class="button button-secondary" href="{{ $cvUrl }}" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 3v12"></path>
-                                <path d="m7 10 5 5 5-5"></path>
-                                <path d="M5 21h14"></path>
-                            </svg>
-                            Download CV
+                    <div class="ek-hero-right reveal-scale">
+                        <div class="ek-visual-hub">
+                            <figure class="ek-code-card">
+                                <div class="ek-portrait-box">
+                                    <img src="{{ $profileImage }}" alt="Silva Oktaria Putri, S.Kom.">
+                                </div>
+                                <figcaption class="ek-portrait-meta">
+                                    <div>
+                                        <strong>Silva Oktaria Putri, S.Kom.</strong>
+                                        <span>S1 Teknik Informatika &bull; ITERA</span>
+                                    </div>
+                                    <span class="ek-status-chip">IPK 3,32</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 2. PROFIL SINGKAT & RINGKASAN CAPAIAN
+                 ============================================================ -->
+            <section class="ek-about section-observe" id="tentang">
+                <div class="ek-container">
+                    <div class="ek-section-head reveal-up">
+                        <span class="ek-section-label">01 / PROFIL</span>
+                        <h2>Profil Profesional</h2>
+                        <p class="ek-head-sub">Latar belakang akademik, pengalaman pengembangan sistem di industri, dan fokus keahlian.</p>
+                    </div>
+
+                    <div class="ek-about-grid">
+                        <div class="ek-about-text reveal-up">
+                            <span class="ek-hello">Perkenalkan, saya</span>
+                            <h3>Silva Oktaria Putri, S.Kom.</h3>
+                            <p>
+                                Saya merupakan lulusan <strong>S1 Teknik Informatika Institut Teknologi Sumatera (ITERA)</strong> tahun 2026 (IPK 3,32/4,00) dengan pengalaman pengembangan aplikasi web, dashboard monitoring operasional, sistem inspeksi kepatuhan, serta integrasi perangkat IoT di <strong>PT Great Giant Pineapple</strong> dan <strong>PT Umas Jaya Agrotama</strong>.
+                            </p>
+                            <p>
+                                Dalam mengerjakan sebuah sistem, saya terbiasa terlibat dari tahap awal hingga akhir: mulai dari menggali kebutuhan pengguna di lapangan, merancang tampilan antarmuka (UI/UX) di Figma, mengimplementasikan fitur aplikasi dan basis data MySQL, melaksanakan pengujian fungsional serta <em>User Acceptance Testing (UAT)</em>, hingga menyusun dokumentasi teknis.
+                            </p>
+                            <p>
+                                Selain pengalaman teknis, peran saya sebagai <strong>Sekretaris Umum HMIF ITERA</strong> yang mengelola sekitar 5.000 dokumen organisasi lintas 5 departemen dan 16 divisi membentuk kebiasaan kerja yang rapi, terstruktur, dan komunikatif dalam berkoordinasi dengan tim.
+                            </p>
+
+                            <div class="ek-about-actions">
+                                <button type="button" class="ek-btn ek-btn-glow" data-doc-preview="{{ $cvUrl }}" data-doc-title="Curriculum Vitae — Silva Oktaria Putri" data-doc-type="pdf">
+                                    <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <span>Lihat Preview CV</span>
+                                </button>
+                                <a class="ek-btn ek-btn-glass" href="{{ $cvUrl }}" target="_blank" rel="noopener">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                                    <span>Unduh CV (PDF)</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="ek-about-photo-col reveal-scale">
+                            <div class="ek-about-profile-stack">
+                                <div class="ek-photo-halo">
+                                    <img src="{{ $aboutImage }}" alt="Potret Silva Oktaria Putri">
+                                </div>
+
+                                <div class="ek-academic-spotlight">
+                                    <div class="ek-award-row">
+                                        <span class="ek-trophy-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                        </span>
+                                        <div>
+                                            <strong>Wisudawan Termuda ke-3 FTI ITERA</strong>
+                                            <small>Yudisium Fakultas Teknologi Industri (~400 Peserta, Juni 2026)</small>
+                                        </div>
+                                    </div>
+                                    <div class="ek-thesis-mini">
+                                        <span>Tugas Akhir / Skripsi Berbasis Studi Kasus Industri</span>
+                                        <p>“Rancang Bangun Dashboard Monitoring Kondisi Mesin Decanter Berbasis Web dengan Peringatan Dini Berbasis Threshold di PT Great Giant Pineapple”</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Interactive Stat Cards -->
+                    <div class="ek-stats-grid">
+                        <a href="#proyek" class="ek-stat-card reveal-up" data-jump-tab="projects">
+                            <div class="ek-stat-top">
+                                <div class="ek-stat-icon">
+                                    <svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                                </div>
+                                <strong class="ek-stat-num" data-counter="{{ count($projects) }}" data-suffix="">0</strong>
+                            </div>
+                            <div class="ek-stat-bottom">
+                                <div>
+                                    <h4>PROYEK &amp; SISTEM</h4>
+                                    <p>Aplikasi web, dashboard industri, IoT &amp; desain UI/UX</p>
+                                </div>
+                                <span class="ek-stat-arrow">&nearr;</span>
+                            </div>
+                        </a>
+
+                        <a href="#proyek" class="ek-stat-card reveal-up" data-jump-tab="certificates">
+                            <div class="ek-stat-top">
+                                <div class="ek-stat-icon">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                </div>
+                                <strong class="ek-stat-num" data-counter="{{ count($certificates) }}" data-suffix="">0</strong>
+                            </div>
+                            <div class="ek-stat-bottom">
+                                <div>
+                                    <h4>SERTIFIKAT &amp; PENGHARGAAN</h4>
+                                    <p>Sertifikasi kompetensi teknis, pelatihan industri &amp; akademik</p>
+                                </div>
+                                <span class="ek-stat-arrow">&nearr;</span>
+                            </div>
+                        </a>
+
+                        <a href="#pengalaman" class="ek-stat-card reveal-up">
+                            <div class="ek-stat-top">
+                                <div class="ek-stat-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                                </div>
+                                <strong class="ek-stat-num" data-counter="5000" data-suffix="+">0</strong>
+                            </div>
+                            <div class="ek-stat-bottom">
+                                <div>
+                                    <h4>DOKUMEN &amp; ARSIP DIKELOLA</h4>
+                                    <p>Pengelolaan administrasi &amp; dokumentasi lintas departemen</p>
+                                </div>
+                                <span class="ek-stat-arrow">&nearr;</span>
+                            </div>
                         </a>
                     </div>
-
-                    <div class="social-links" aria-label="Kontak cepat">
-                        <a href="mailto:Silvaptr9@gmail.com" aria-label="Kirim email">EM</a>
-                        <a href="tel:+6287825729377" aria-label="Telepon">TL</a>
-                        <a href="#kontak" aria-label="Lihat kontak">CT</a>
-                    </div>
-
-                    <div class="hero-terminal" aria-label="Ringkasan status portfolio">
-                        <div class="terminal-top">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <strong>silva.profile</strong>
-                        </div>
-                        <p><span>&gt;</span> available_for_work: true</p>
-                        <p><span>&gt;</span> focus: web, uiux, dashboard, data</p>
-                    </div>
-
-                </div>
-
-                <div class="hero-visual" aria-label="Foto dan ringkasan profil Silva Oktaria Putri">
-                    <div class="portrait-card">
-                        <img src="{{ $profileImage }}" alt="Foto Silva Oktaria Putri" class="portrait-photo">
-                    </div>
-
-                    <div class="role-float role-float-top">
-                        <span aria-hidden="true">WD</span>
-                        <strong>Web Developer</strong>
-                    </div>
-                    <div class="role-float role-float-middle">
-                        <span aria-hidden="true">IT</span>
-                        <strong>IoT Developer</strong>
-                    </div>
-                    <div class="role-float role-float-bottom">
-                        <span aria-hidden="true">UX</span>
-                        <strong>UI/UX</strong>
-                    </div>
                 </div>
             </section>
 
-            <section class="about-section section-observe" id="tentang">
-                <div class="section-inner about-grid">
-                    <div class="about-content">
-                        <h2>Transforming ideas into <span>digital reality</span></h2>
-                        <p class="section-copy">Saya Web Developer dan UI/UX enthusiast lulusan Teknik Informatika ITERA yang fokus membangun tampilan web, dashboard monitoring, dan pengalaman digital yang jelas untuk pengguna.</p>
-                        <p class="section-copy">Saya terbiasa menerjemahkan kebutuhan pengguna menjadi alur aplikasi, visual dashboard, pengelolaan data, dokumentasi sistem, dan solusi web yang rapi serta nyaman digunakan.</p>
-                        <p class="section-copy">Pengalaman saya juga mencakup sistem monitoring IoT, visualisasi data, administrasi organisasi, dan koordinasi proyek sehingga saya bisa menjembatani kebutuhan teknis dengan kebutuhan pengguna.</p>
+            <!-- ============================================================
+                 3. PENGALAMAN KERJA & KEPEMIMPINAN ORGANISASI
+                 ============================================================ -->
+            <section class="ek-experience section-observe" id="pengalaman">
+                <div class="ek-container">
+                    <div class="ek-section-head-bar reveal-up">
+                        <div class="ek-section-head">
+                            <span class="ek-section-label">02 / REKAM JEJAK</span>
+                            <h2>Pengalaman Kerja &amp; Organisasi</h2>
+                            <p class="ek-head-sub">Riwayat kerja di PT Umas Jaya Agrotama, PT Great Giant Pineapple, asistensi praktikum di ITERA, serta kepengurusan di HMIF ITERA.</p>
+                        </div>
 
-                        <div class="about-feature-list" aria-label="Fokus desain dan pengembangan">
-                            <span>Responsive Design</span>
-                            <span>Modern UI/UX</span>
-                            <span>Dashboard</span>
+                        <div class="ek-exp-switcher" role="tablist">
+                            <button type="button" class="ek-exp-tab is-active" data-exp-tab="work" role="tab" aria-selected="true">
+                                Pengalaman Kerja ({{ count($experiences) }})
+                            </button>
+                            <button type="button" class="ek-exp-tab" data-exp-tab="org" role="tab" aria-selected="false">
+                                Pengalaman Organisasi ({{ count($organizations) }})
+                            </button>
                         </div>
                     </div>
 
-                    <div class="about-orbit" aria-label="Ringkasan profil Silva Oktaria Putri">
-                        <div class="about-media">
-                            <img src="{{ $aboutImage }}" alt="Potret Silva Oktaria Putri">
-                        </div>
-
-                        <article class="orbit-stat orbit-stat-top">
-                            <span aria-hidden="true">◎</span>
-                            <div>
-                                <strong>2026</strong>
-                                <p>GRADUATE</p>
-                            </div>
-                        </article>
-
-                        <article class="orbit-stat orbit-stat-right">
-                            <span aria-hidden="true">&lt;/&gt;</span>
-                            <div>
-                                <strong>7+</strong>
-                                <p>PROJECT AREAS</p>
-                            </div>
-                        </article>
-
-                        <article class="orbit-stat orbit-stat-bottom">
-                            <span aria-hidden="true">◇</span>
-                            <div>
-                                <strong>5K+</strong>
-                                <p>DOCS MANAGED</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section class="projects-section showcase-section section-observe" id="proyek">
-                <div class="section-inner showcase-heading">
-                    <h2>Portfolio <span>Showcase</span></h2>
-                    <p>Discover my journey through projects, certifications, and technical expertise.</p>
-                </div>
-
-                <div class="section-inner showcase-tabs" role="tablist" aria-label="Portfolio showcase">
-                    <button class="showcase-tab is-active" type="button" role="tab" id="showcase-tab-projects" aria-selected="true" aria-controls="showcase-panel-projects" data-showcase-tab="projects">
-                        <span aria-hidden="true">[]</span>
-                        Projects
-                    </button>
-                    <button class="showcase-tab" type="button" role="tab" id="showcase-tab-certificates" aria-selected="false" aria-controls="showcase-panel-certificates" data-showcase-tab="certificates">
-                        <span aria-hidden="true">ID</span>
-                        Certificates
-                    </button>
-                    <button class="showcase-tab" type="button" role="tab" id="showcase-tab-stack" aria-selected="false" aria-controls="showcase-panel-stack" data-showcase-tab="stack">
-                        <span aria-hidden="true">&lt;&gt;</span>
-                        Tech Stack
-                    </button>
-                </div>
-
-                <div class="section-inner showcase-panels">
-                    <div class="showcase-panel is-active" role="tabpanel" id="showcase-panel-projects" aria-labelledby="showcase-tab-projects" data-showcase-panel="projects">
-                        <div class="showcase-project-grid">
-                            @foreach ($projects as $project)
-                                <article class="showcase-project-card">
-                                    <div class="showcase-project-preview showcase-project-preview-{{ $project['preview'] }} {{ isset($project['image']) || in_array(($project['imageMode'] ?? ''), ['app-preview', 'app-preview-healthcare'], true) ? 'has-image' : '' }} {{ ($project['imageMode'] ?? '') === 'contain' ? 'is-contain' : '' }} {{ in_array(($project['imageMode'] ?? ''), ['app-preview', 'app-preview-healthcare'], true) ? 'is-app-preview' : '' }} {{ ($project['imageMode'] ?? '') === 'app-preview-healthcare' ? 'is-app-preview-healthcare' : '' }}">
-                                        @if (($project['imageMode'] ?? '') === 'app-preview' && isset($project['image']))
-                                                <div class="app-preview-frame" aria-hidden="true">
-                                                    <div class="app-preview-copy">
-                                                        <span>App Store Preview</span>
-                                                        <strong>{{ $project['title'] }}</strong>
-                                                        <p>Mobile UI/UX concept</p>
-                                                    </div>
-                                                    <div class="app-phone app-phone-left">
-                                                        <img src="{{ $project['image'] }}" alt="">
-                                                    </div>
-                                                    <div class="app-phone app-phone-main">
-                                                        <img src="{{ $project['image'] }}" alt="">
-                                                    </div>
-                                                    <div class="app-phone app-phone-right">
-                                                        <img src="{{ $project['image'] }}" alt="">
-                                                    </div>
-                                                </div>
-                                                <span class="sr-only">Preview {{ $project['title'] }}</span>
-                                        @elseif (($project['imageMode'] ?? '') === 'app-preview-healthcare')
-                                            <div class="app-preview-frame app-preview-frame-healthcare" aria-hidden="true">
-                                                <div class="app-preview-copy">
-                                                    <span>App Store Preview</span>
-                                                    <strong>Medicare</strong>
-                                                    <p>Healthcare mobile app</p>
-                                                </div>
-                                                <div class="app-phone healthcare-phone healthcare-phone-intro">
-                                                    <div class="health-screen health-screen-intro">
-                                                        <span class="health-status">9:45 AM</span>
-                                                        <div class="medicare-brand">
-                                                            <span></span>
-                                                            <strong>MEDICARE</strong>
-                                                        </div>
-                                                        <div class="doctor-scene">
-                                                            <span class="doctor-shape"></span>
-                                                            <span class="patient-shape"></span>
-                                                            <span class="pulse-line"></span>
-                                                        </div>
-                                                        <strong class="health-caption">KESEHATANMU PRIORITAS KAMI</strong>
-                                                    </div>
-                                                </div>
-                                                <div class="app-phone healthcare-phone healthcare-phone-home">
-                                                    <div class="health-screen">
-                                                        <div class="health-topbar">
-                                                            <span class="health-menu"></span>
-                                                            <strong>Halo,Nazwa</strong>
-                                                            <span class="health-avatar"></span>
-                                                        </div>
-                                                        <p class="health-question">How are you feeling today ?</p>
-                                                        <div class="mood-row">
-                                                            <span></span>
-                                                            <span></span>
-                                                            <span></span>
-                                                            <span></span>
-                                                        </div>
-                                                        <div class="specialty-grid">
-                                                            <span>Cardiology</span>
-                                                            <span>Dermatology</span>
-                                                            <span>General</span>
-                                                            <span>Gynecology</span>
-                                                            <span>Odontology</span>
-                                                            <span>Oncology</span>
-                                                        </div>
-                                                        <div class="health-nav"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="app-phone healthcare-phone healthcare-phone-list">
-                                                    <div class="health-screen">
-                                                        <div class="health-topbar">
-                                                            <span class="health-back"></span>
-                                                            <strong>Halo,Nazwa</strong>
-                                                            <span class="health-avatar"></span>
-                                                        </div>
-                                                        <div class="doctor-search">Search</div>
-                                                        <div class="doctor-cards">
-                                                            <span></span>
-                                                            <span></span>
-                                                            <span></span>
-                                                            <span></span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <span class="sr-only">Preview {{ $project['title'] }}</span>
-                                        @elseif (isset($project['image']))
-                                            @if (($project['imageMode'] ?? '') === 'contain')
-                                                <img class="showcase-preview-backdrop" src="{{ $project['image'] }}" alt="">
-                                                <img class="showcase-preview-image" src="{{ $project['image'] }}" alt="Preview {{ $project['title'] }}">
-                                            @else
-                                                <img class="showcase-preview-image" src="{{ $project['image'] }}" alt="Preview {{ $project['title'] }}">
-                                            @endif
-                                        @else
-                                            <div class="preview-window" aria-hidden="true">
-                                                <span></span>
-                                                <span></span>
-                                                <span></span>
-                                                <span></span>
-                                            </div>
-                                        @endif
-                                        <strong aria-hidden="true">PROJECT</strong>
+                    <div class="ek-exp-panel is-active" data-exp-panel="work">
+                        <div class="ek-timeline-list">
+                            @foreach ($experiences as $exp)
+                                <article class="ek-timeline-item reveal-up">
+                                    <div class="ek-timeline-meta">
+                                        <strong>{{ $exp['period'] }}</strong>
+                                        <span>{{ $exp['badge'] }}</span>
                                     </div>
-
-                                    <div class="showcase-card-body">
-                                        <div class="showcase-card-meta">
-                                            <span>{{ $project['type'] }}</span>
-                                            <strong>{{ $project['year'] }}</strong>
-                                        </div>
-                                        <h3>{{ $project['title'] }}</h3>
-                                        <p class="project-role">{{ $project['role'] }}</p>
-                                        <p>{{ $project['body'] }}</p>
-                                        <div class="tag-list" aria-label="Teknologi dan kategori">
-                                            @foreach ($project['tags'] as $tag)
+                                    <div class="ek-timeline-content">
+                                        <h3>{{ $exp['role'] }}</h3>
+                                        <p class="ek-exp-company">{{ $exp['company'] }}</p>
+                                        <p class="ek-exp-summary">{{ $exp['summary'] }}</p>
+                                        <ul class="ek-exp-list">
+                                            @foreach ($exp['bullets'] as $bullet)
+                                                <li>{{ $bullet }}</li>
+                                            @endforeach
+                                        </ul>
+                                        <div class="ek-project-tags">
+                                            @foreach ($exp['tags'] as $tag)
                                                 <span>{{ $tag }}</span>
                                             @endforeach
                                         </div>
@@ -567,28 +748,102 @@
                         </div>
                     </div>
 
-                    <div class="showcase-panel" role="tabpanel" id="showcase-panel-certificates" aria-labelledby="showcase-tab-certificates" data-showcase-panel="certificates" hidden>
-                        <div class="showcase-cert-grid">
-                            @foreach ($certificates as $certificate)
-                                <article class="showcase-cert-card">
-                                    <div class="certificate-preview {{ isset($certificate['previewImage']) ? 'has-certificate-image' : '' }}" aria-hidden="true">
-                                        @isset($certificate['previewImage'])
-                                            <img class="certificate-preview-image" src="{{ $certificate['previewImage'] }}" alt="">
-                                        @else
-                                            <span class="certificate-seal">{{ $certificate['accent'] }}</span>
-                                            <p>Certificate of Accomplishment</p>
-                                            <strong>{{ $certificate['title'] }}</strong>
-                                            <span>{{ $certificate['issuer'] }}</span>
-                                        @endisset
+                    <div class="ek-exp-panel" data-exp-panel="org" hidden>
+                        <div class="ek-timeline-list">
+                            @foreach ($organizations as $org)
+                                <article class="ek-timeline-item">
+                                    <div class="ek-timeline-meta">
+                                        <strong>{{ $org['period'] }}</strong>
+                                        <span>{{ $org['metric'] }}</span>
+                                    </div>
+                                    <div class="ek-timeline-content">
+                                        <h3>{{ $org['role'] }}</h3>
+                                        <p class="ek-exp-company">{{ $org['org'] }}</p>
+                                        <p class="ek-exp-summary">{{ $org['body'] }}</p>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 4. PORTOFOLIO KARYA, SERTIFIKAT & TEKNOLOGI
+                 ============================================================ -->
+            <section class="ek-showcase section-observe" id="proyek">
+                <div class="ek-container">
+                    <div class="ek-section-head-bar reveal-up">
+                        <div class="ek-section-head">
+                            <span class="ek-section-label">03 / PORTOFOLIO &amp; KREDENSIAL</span>
+                            <h2>Karya Proyek, Sertifikat &amp; Teknologi</h2>
+                            <p class="ek-head-sub">Daftar proyek sistem yang pernah saya kerjakan beserta dokumentasi sertifikat dan perangkat teknologi yang digunakan.</p>
+                        </div>
+
+                        <!-- Compact Segmented Control Tab Bar -->
+                        <div class="ek-showcase-tabs" role="tablist" aria-label="Kategori Portofolio">
+                            <button type="button" class="ek-tab-btn is-active" role="tab" aria-selected="true" data-showcase-tab="projects">
+                                <svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                                <span>Proyek ({{ count($projects) }})</span>
+                            </button>
+                            <button type="button" class="ek-tab-btn" role="tab" aria-selected="false" data-showcase-tab="certificates">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                <span>Sertifikat ({{ count($certificates) }})</span>
+                            </button>
+                            <button type="button" class="ek-tab-btn" role="tab" aria-selected="false" data-showcase-tab="stack">
+                                <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                <span>Teknologi ({{ count($techStack) }})</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB PANEL 1: PROJECTS -->
+                    <div class="ek-tab-panel is-active" data-showcase-panel="projects">
+                        <div class="ek-projects-grid">
+                            @foreach ($projects as $project)
+                                <article class="ek-project-card reveal-up">
+                                    <div class="ek-project-media" data-modal-open="modal-{{ $project['id'] }}">
+                                        @if (($project['visualType'] ?? '') === 'dual-phone-showcase' && isset($project['image']))
+                                            <div class="visual-canvas canvas-indigo">
+                                                <div class="canvas-copy">
+                                                    <small>{{ $project['canvasKicker'] ?? $project['type'] }}</small>
+                                                    <strong>{{ $project['canvasTitle'] ?? $project['title'] }}</strong>
+                                                    <span>{{ $project['canvasSub'] ?? $project['client'] }}</span>
+                                                </div>
+                                                <div class="canvas-phones">
+                                                    <div class="c-phone c-phone-back">
+                                                        <img src="{{ $project['secondImage'] ?? $project['image'] }}" alt="" class="{{ $project['cropBack'] ?? '' }}">
+                                                    </div>
+                                                    <div class="c-phone c-phone-front">
+                                                        <img src="{{ $project['image'] }}" alt="" class="{{ $project['cropFront'] ?? '' }}">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @elseif (isset($project['image']))
+                                            <img src="{{ $project['image'] }}" alt="Preview {{ $project['title'] }}" class="ek-project-img">
+                                        @endif
                                     </div>
 
-                                    <div class="showcase-card-body">
-                                        <h3>{{ $certificate['title'] }}</h3>
-                                        <p class="certificate-issuer">{{ $certificate['issuer'] }}</p>
-                                        <p>{{ $certificate['body'] }}</p>
-                                        <div class="certificate-footer">
-                                            <span>Issued: {{ $certificate['year'] }}</span>
-                                            <a href="{{ $certificate['url'] ?? $cvUrl }}" target="_blank" rel="noreferrer">Download PDF</a>
+                                    <div class="ek-project-body">
+                                        <div class="ek-project-meta">
+                                            <span>{{ $project['type'] }}</span>
+                                            <small>{{ $project['year'] }}</small>
+                                        </div>
+                                        <h3>{{ $project['title'] }}</h3>
+                                        <p>{{ $project['body'] }}</p>
+
+                                        <div class="ek-project-tags">
+                                            @foreach ($project['tags'] as $tag)
+                                                <span>{{ $tag }}</span>
+                                            @endforeach
+                                        </div>
+
+                                        <div class="ek-project-actions">
+                                            <span class="ek-client-tag">{{ $project['client'] }}</span>
+                                            <button type="button" class="ek-details-btn" data-modal-open="modal-{{ $project['id'] }}">
+                                                <span>Rincian</span>
+                                                <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                            </button>
                                         </div>
                                     </div>
                                 </article>
@@ -596,19 +851,73 @@
                         </div>
                     </div>
 
-                    <div class="showcase-panel" role="tabpanel" id="showcase-panel-stack" aria-labelledby="showcase-tab-stack" data-showcase-panel="stack" hidden>
-                        <div class="tech-stack-grid">
+                    <!-- TAB PANEL 2: CERTIFICATES -->
+                    <div class="ek-tab-panel" data-showcase-panel="certificates" hidden>
+                        <div class="ek-certs-grid">
+                            @foreach ($certificates as $cert)
+                                <article class="ek-cert-card" data-spotlight>
+                                    <button
+                                        type="button"
+                                        class="ek-cert-media"
+                                        data-doc-preview="{{ $cert['previewImage'] }}"
+                                        data-doc-pdf="{{ $cert['url'] }}"
+                                        data-doc-title="{{ $cert['title'] }} — {{ $cert['issuer'] }}"
+                                        data-doc-type="image"
+                                    >
+                                        <img src="{{ $cert['previewImage'] }}" alt="Sertifikat {{ $cert['title'] }}">
+                                        <div class="ek-cert-overlay">
+                                            <span>Perbesar Sertifikat</span>
+                                        </div>
+                                    </button>
+                                    <div class="ek-cert-body">
+                                        <div class="ek-project-meta">
+                                            <span>{{ $cert['badge'] }}</span>
+                                            <small>{{ $cert['year'] }}</small>
+                                        </div>
+                                        <h3>{{ $cert['title'] }}</h3>
+                                        <p>{{ $cert['issuer'] }}</p>
+                                        <div class="ek-project-actions">
+                                            <button
+                                                type="button"
+                                                class="ek-details-btn"
+                                                data-doc-preview="{{ $cert['previewImage'] }}"
+                                                data-doc-pdf="{{ $cert['url'] }}"
+                                                data-doc-title="{{ $cert['title'] }} — {{ $cert['issuer'] }}"
+                                                data-doc-type="image"
+                                            >
+                                                <span>Preview</span>
+                                            </button>
+                                            <a href="{{ $cert['url'] }}" target="_blank" rel="noopener" class="ek-details-btn">
+                                                <span>Buka PDF</span>
+                                                <svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- TAB PANEL 3: TECH STACK -->
+                    <div class="ek-tab-panel" data-showcase-panel="stack" hidden>
+                        <div class="ek-stack-grid">
                             @foreach ($techStack as $tech)
-                                <article class="tech-card">
-                                    <span class="tech-logo tech-logo-{{ $tech['tone'] ?? 'devicon' }}" aria-hidden="true">
+                                <article class="ek-stack-card">
+                                    <div class="ek-stack-icon">
                                         @isset($tech['iconClass'])
                                             <i class="{{ $tech['iconClass'] }}"></i>
-                                        @else
-                                            <strong>{{ $tech['logoText'] }}</strong>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'looker')
+                                            <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><circle cx="8" cy="15" r="3" fill="#4285F4"/><circle cx="12" cy="9" r="3.5" fill="#34A853"/><circle cx="17" cy="13" r="2.5" fill="#FBBC05"/><path d="M8 15L12 9L17 13" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'powerapps')
+                                            <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><path d="M11 3L3 12L11 21L16 15.5L11 10L16 4.5L11 3Z" fill="#A855F7"/><path d="M14 7.5L21 12L14 16.5L10.5 12L14 7.5Z" fill="#D8B4FE"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'sharepoint')
+                                            <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><circle cx="14" cy="8" r="5" fill="#0284C7"/><circle cx="9" cy="13" r="5.5" fill="#0EA5E9"/><circle cx="14.5" cy="16.5" r="4" fill="#38BDF8"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'excel')
+                                            <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#16A34A"/><path d="M12 3H17.5C18.88 3 20 4.12 20 5.5V18.5C20 19.88 18.88 21 17.5 21H12V3Z" fill="#22C55E"/><path d="M7.5 8.5L12.5 15.5M12.5 8.5L7.5 15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
                                         @endisset
-                                    </span>
-                                    <h3>{{ $tech['name'] }}</h3>
-                                    <p>{{ $tech['category'] }}</p>
+                                    </div>
+                                    <h4>{{ $tech['name'] }}</h4>
+                                    <span>{{ $tech['category'] }}</span>
                                 </article>
                             @endforeach
                         </div>
@@ -616,123 +925,219 @@
                 </div>
             </section>
 
-            <section class="experience-section section-observe" id="pengalaman">
-                <div class="section-inner experience-layout">
-                    <div class="experience-intro">
-                        <p class="section-kicker">Pengalaman Kerja</p>
-                        <h2>Pengalaman profesional pada web development, IoT, dan pendampingan praktikum perangkat lunak.</h2>
-                        <p class="section-copy">Peran-peran ini membentuk cara kerja saya: memahami kebutuhan pengguna, merancang tampilan, membangun solusi web, menyusun dokumentasi, dan menjaga pekerjaan tetap berjalan sesuai kebutuhan tim.</p>
+            <!-- ============================================================
+                 5. KONTAK
+                 ============================================================ -->
+            <section class="ek-contact section-observe" id="kontak">
+                <div class="ek-container">
+                    <div class="ek-section-head reveal-up">
+                        <span class="ek-section-label">04 / KONTAK</span>
+                        <h2>Hubungi Saya</h2>
+                        <p class="ek-head-sub">Terbuka untuk diskusi peluang kerja pada posisi Software Developer, Web Developer, UI/UX, System Documentation, maupun Project Support.</p>
                     </div>
 
-                    <div class="timeline">
-                        @foreach ($experiences as $index => $experience)
-                            <article class="timeline-card">
-                                <span class="timeline-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                                <div>
-                                    <div class="timeline-head">
-                                        <h3>{{ $experience['title'] }}</h3>
-                                        <span>{{ $experience['period'] }}</span>
+                    <div class="ek-contact-grid">
+                        <!-- Left Card: Direct Contact Channels -->
+                        <div class="ek-contact-card reveal-up">
+                            <h3>Saluran Kontak Resmi</h3>
+                            <p>Anda dapat menghubungi saya langsung melalui WhatsApp, email, atau mengunduh dokumen CV lengkap di bawah ini.</p>
+
+                            <div class="ek-connect-list">
+                                <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="ek-connect-item">
+                                    <div class="ek-connect-icon icon-cyan">
+                                        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                                     </div>
-                                    <p class="timeline-company">{{ $experience['company'] }}</p>
-                                    <p>{{ $experience['body'] }}</p>
+                                    <div>
+                                        <strong>WhatsApp / Telepon</strong>
+                                        <span>+62 878-2572-9377</span>
+                                    </div>
+                                    <span class="ek-stat-arrow">&nearr;</span>
+                                </a>
+
+                                <a href="mailto:Silvaptr9@gmail.com" class="ek-connect-item">
+                                    <div class="ek-connect-icon icon-blue">
+                                        <svg viewBox="0 0 24 24"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                                    </div>
+                                    <div>
+                                        <strong>Alamat Email</strong>
+                                        <span>Silvaptr9@gmail.com</span>
+                                    </div>
+                                    <span class="ek-stat-arrow">&nearr;</span>
+                                </a>
+
+                                <a href="https://github.com/Silvok" target="_blank" rel="noopener" class="ek-connect-item">
+                                    <div class="ek-connect-icon icon-indigo">
+                                        <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.05-.85 1.65-.18.6-.23 1.23-.15 1.85v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg>
+                                    </div>
+                                    <div>
+                                        <strong>Profil GitHub</strong>
+                                        <span>github.com/Silvok</span>
+                                    </div>
+                                    <span class="ek-stat-arrow">&nearr;</span>
+                                </a>
+
+                                <a href="{{ $cvUrl }}" target="_blank" rel="noopener" class="ek-connect-item">
+                                    <div class="ek-connect-icon icon-emerald">
+                                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                                    </div>
+                                    <div>
+                                        <strong>Curriculum Vitae (PDF)</strong>
+                                        <span>Unduh Dokumen CV</span>
+                                    </div>
+                                    <span class="ek-stat-arrow">&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Card: Direct Message Form -->
+                        <div class="ek-contact-card reveal-up">
+                            <h3>Kirim Pesan Langsung</h3>
+                            <p>Isi formulir singkat di bawah ini untuk langsung meneruskan pesan ke WhatsApp atau aplikasi Email Anda.</p>
+
+                            <form class="ek-contact-form" data-contact-form>
+                                <div class="ek-field">
+                                    <label for="sender-name">Nama / Instansi</label>
+                                    <input type="text" id="sender-name" name="name" placeholder="Nama Anda atau Nama Perusahaan" required>
                                 </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-
-            <section class="leadership-section section-observe" id="organisasi">
-                <div class="section-inner leadership-shell">
-                    <div class="leadership-intro">
-                        <p class="section-kicker">Leadership & Organization</p>
-                        <h2>Pengalaman organisasi yang memperkuat cara kerja saya di tim.</h2>
-                        <p class="section-copy">Untuk fresh graduate, pengalaman organisasi tetap penting sebagai bukti tanggung jawab, komunikasi, dokumentasi, dan koordinasi kerja nyata.</p>
-                    </div>
-
-                    <div class="leadership-grid">
-                        @foreach ($organizations as $index => $organization)
-                            <article class="leadership-card">
-                                <div class="leadership-card-top">
-                                    <span>{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                                    <strong>{{ $organization['period'] }}</strong>
+                                <div class="ek-field">
+                                    <label for="sender-subject">Perihal / Posisi</label>
+                                    <input type="text" id="sender-subject" name="subject" placeholder="Contoh: Undangan Wawancara Kerja" required>
                                 </div>
-                                <h3>{{ $organization['title'] }}</h3>
-                                <p class="timeline-company">{{ $organization['company'] }}</p>
-                                <p>{{ $organization['body'] }}</p>
-                                <div class="leadership-metric">{{ $organization['metric'] }}</div>
-                                <div class="tag-list" aria-label="Keterampilan organisasi">
-                                    @foreach ($organization['skills'] as $skill)
-                                        <span>{{ $skill }}</span>
-                                    @endforeach
+                                <div class="ek-field">
+                                    <label for="sender-message">Pesan</label>
+                                    <textarea id="sender-message" name="message" rows="4" placeholder="Tuliskan pesan Anda..." required></textarea>
                                 </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-
-            <section class="contact-section section-observe" id="kontak">
-                <div class="section-inner contact-grid">
-                    <div>
-                        <p class="section-kicker">Kontak</p>
-                        <h2>Mari bicara tentang peluang kerja, proyek, atau kebutuhan tim.</h2>
-                        <p class="section-copy">Saya terbuka untuk posisi yang berhubungan dengan web development, UI/UX, dashboard, data management, administrasi, dokumentasi sistem, dan project support.</p>
-                    </div>
-
-                    <div class="contact-card">
-                        <a href="mailto:Silvaptr9@gmail.com">
-                            <span>E-mail</span>
-                            <strong>Silvaptr9@gmail.com</strong>
-                        </a>
-                        <a href="tel:+6287825729377">
-                            <span>Telepon</span>
-                            <strong>+62 878-2572-9377</strong>
-                        </a>
-                        <div>
-                            <span>Lokasi</span>
-                            <strong>Bandar Lampung, Lampung</strong>
+                                <div class="ek-form-buttons">
+                                    <button type="submit" name="channel" value="whatsapp" class="ek-btn ek-btn-glow">
+                                        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                        <span>Kirim ke WhatsApp</span>
+                                    </button>
+                                    <button type="submit" name="channel" value="email" class="ek-btn ek-btn-glass" data-send-email>
+                                        <svg viewBox="0 0 24 24"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.02 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                                        <span>Kirim via Email</span>
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
 
-        <footer class="site-footer">
-            <div class="section-inner footer-grid">
-                <div class="footer-brand">
-                    <span class="brand-mark" aria-hidden="true">S</span>
-                    <div>
-                        <strong>Silva Oktaria Putri</strong>
-                        <p>Web development, UI/UX, dashboard, data visualization, dan dokumentasi kerja yang rapi.</p>
+        <!-- Case Study Detail Modals -->
+        @foreach ($projects as $project)
+            <div
+                class="case-modal-backdrop"
+                id="modal-{{ $project['id'] }}"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title-{{ $project['id'] }}"
+                hidden
+                data-case-modal
+            >
+                <div class="case-modal-dialog">
+                    <div class="case-modal-header">
+                        <div>
+                            <span class="case-modal-kicker">{{ $project['type'] }} &bull; {{ $project['year'] }}</span>
+                            <h2 id="modal-title-{{ $project['id'] }}">{{ $project['title'] }}</h2>
+                            <p class="case-modal-role">{{ $project['role'] }} &mdash; {{ $project['context'] }}</p>
+                        </div>
+                        <button type="button" class="case-modal-close" data-modal-close aria-label="Tutup">
+                            &times;
+                        </button>
                     </div>
-                </div>
 
-                <div class="footer-links">
-                    <p>Quick Links</p>
-                    <div>
-                        @foreach ($navItems as $item)
-                            <a href="{{ $item['href'] }}">{{ $item['label'] }}</a>
-                        @endforeach
+                    <div class="case-modal-body">
+                        @if (isset($project['image'], $project['secondImage']))
+                            <div class="case-modal-media case-modal-dual-media">
+                                <img src="{{ $project['secondImage'] }}" alt="Halaman Login {{ $project['title'] }}">
+                                <img src="{{ $project['image'] }}" alt="Halaman Laporan {{ $project['title'] }}">
+                            </div>
+                        @elseif (isset($project['image']))
+                            <div class="case-modal-media">
+                                <img src="{{ $project['image'] }}" alt="Tampilan {{ $project['title'] }}">
+                            </div>
+                        @endif
+
+                        <div class="case-modal-grid">
+                            <article class="case-modal-box box-problem">
+                                <h3>Latar Belakang &amp; Kebutuhan</h3>
+                                <p>{{ $project['problem'] }}</p>
+                            </article>
+                            <article class="case-modal-box box-solution">
+                                <h3>Solusi yang Dikembangkan</h3>
+                                <p>{{ $project['solution'] }}</p>
+                            </article>
+                        </div>
+
+                        <article class="case-modal-box case-modal-deliverables">
+                            <h3>Ruang Lingkup Pekerjaan</h3>
+                            <ul>
+                                @foreach ($project['deliverables'] as $deliverable)
+                                    <li>{{ $deliverable }}</li>
+                                @endforeach
+                            </ul>
+                        </article>
+
+                        <article class="case-modal-box case-modal-impact">
+                            <h3>Manfaat &amp; Hasil</h3>
+                            <p>{{ $project['impact'] }}</p>
+                        </article>
+
+                        <div class="case-modal-footer">
+                            <div class="ek-project-tags">
+                                @foreach ($project['tags'] as $tag)
+                                    <span>{{ $tag }}</span>
+                                @endforeach
+                            </div>
+                            <button type="button" class="ek-btn ek-btn-glass" data-modal-close>Tutup</button>
+                        </div>
                     </div>
-                </div>
-
-                <div class="footer-cta">
-                    <h2>Mari kita bekerja sama.</h2>
-                    <a class="button button-primary" href="mailto:Silvaptr9@gmail.com">Kirim pesan</a>
-                </div>
-
-                <div class="footer-contact">
-                    <p>Kontak</p>
-                    <a href="mailto:Silvaptr9@gmail.com">Silvaptr9@gmail.com</a>
-                    <span>Bandar Lampung, Indonesia</span>
                 </div>
             </div>
+        @endforeach
 
-            <div class="section-inner footer-bottom">
-                <p>&copy; {{ date('Y') }} Silva Oktaria Putri. All rights reserved.</p>
-                <a href="{{ $cvUrl }}" target="_blank" rel="noopener">Lihat CV</a>
+        <footer class="ek-footer">
+            <div class="ek-container ek-footer-inner">
+                <p>&copy; {{ date('Y') }} <strong>Silva Oktaria Putri, S.Kom.</strong> &mdash; Bandar Lampung, Indonesia.</p>
+                <div class="ek-footer-links">
+                    <a href="#home">Beranda</a>
+                    <a href="#tentang">Profil</a>
+                    <a href="#proyek">Portofolio</a>
+                    <a href="#pengalaman">Pengalaman</a>
+                    <a href="{{ $cvUrl }}" target="_blank" rel="noopener">CV (PDF)</a>
+                </div>
             </div>
         </footer>
+
+        <!-- In-Page Document & Certificate Lightbox Preview Modal -->
+        <div
+            class="case-modal-backdrop"
+            id="doc-preview-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="doc-preview-title"
+            hidden
+            data-doc-modal
+        >
+            <div class="case-modal-dialog doc-modal-dialog">
+                <div class="case-modal-header">
+                    <div>
+                        <span class="case-modal-kicker">Pratinjau Dokumen</span>
+                        <h2 id="doc-preview-title" data-doc-modal-title>Preview Dokumen</h2>
+                    </div>
+                    <div class="doc-modal-header-actions">
+                        <a href="{{ $cvUrl }}" target="_blank" rel="noopener" class="ek-btn ek-btn-glow ek-btn-sm" data-doc-modal-download>
+                            <span>Buka / Unduh PDF</span>
+                            <svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <button type="button" class="case-modal-close" data-doc-modal-close aria-label="Tutup">
+                            &times;
+                        </button>
+                    </div>
+                </div>
+                <div class="doc-modal-content" data-doc-modal-body></div>
+            </div>
+        </div>
     </body>
 </html>
