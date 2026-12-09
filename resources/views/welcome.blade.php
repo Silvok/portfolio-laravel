@@ -5,10 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta
             name="description"
-            content="Portofolio Silva Oktaria Putri, S.Kom. — Software Developer & UI/UX Designer lulusan Teknik Informatika ITERA. Berpengalaman membangun aplikasi web, dashboard monitoring, sistem inspeksi terintegrasi, dan integrasi IoT."
+            content="Portofolio Silva Oktaria Putri, S.Kom. — Quality Assurance Digitalization & Application Developer lulusan Teknik Informatika ITERA. Berpengalaman mengembangkan aplikasi web, dashboard monitoring, sistem inspeksi, dan solusi IoT."
         >
 
-        <title>Silva Oktaria Putri, S.Kom. — Software Developer & UI/UX</title>
+        <title>Silva Oktaria Putri, S.Kom. — QA Digitalization & Application Developer</title>
 
         @fonts
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.17.0/devicon.min.css">
@@ -29,7 +29,7 @@
                 ['label' => 'Kontak', 'href' => '#kontak'],
             ];
 
-            $heroTechPills = ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'Figma', 'Looker Studio', 'Power Apps'];
+            $heroTechPills = ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'Figma', 'Looker Studio', 'Power Apps', 'Dataverse', 'Power Automate'];
 
             $projects = [
                 [
@@ -52,7 +52,7 @@
                         'Implementasi fitur Ringkasan Evaluasi Kepatuhan yang menghitung rata-rata gabungan, departemen kinerja tertinggi, dan area prioritas perbaikan.',
                         'Pengembangan Matriks Evaluasi Kepatuhan Area dilengkapi fitur pencarian, filter area, pemantauan PIC, serta pengelolaan pengguna dan Master Data.',
                     ],
-                    'impact' => 'Mempermudah tim Quality Assurance PT Umas Jaya Agrotama dalam memantau skor kepatuhan area secara terpusat dan mempercepat tindak lanjut perbaikan temuan audit.',
+                    'impact' => 'Mempermudah tim Quality Assurance PT Umas Jaya Agrotama dalam memantau skor kepatuhan area secara terpusat dan mempercepat tindak lanjut perbaikan temuan audit. Proyek SITEPAT untuk digitalisasi inspeksi 5R, K3, dan GMP meraih juara 1 kategori System Level Middle pada 2026.',
                     'tags' => ['Web Application', '5R • K3 • GMP', 'Google Sheets Sync', 'UI/UX'],
                     'image' => asset('documents/umas-jaya-agrotama-inspection-dashboard.jpg'),
                     'visualType' => 'laptop-showcase',
@@ -274,7 +274,7 @@
                     'previewImage' => asset('documents/certificate-previews/sertifikat-asisten-praktikum-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
                 [
-                    'title' => 'Data Analysis & Looker Data Studio II',
+                    'title' => 'Project: Data Visualization in Looker Data Studio II',
                     'issuer' => 'MySkill',
                     'year' => 'Juli 2026',
                     'badge' => 'Visualisasi Data',
@@ -282,7 +282,7 @@
                     'previewImage' => asset('documents/certificate-previews/sertifikat-data-analysis-silva-oktaria-putri.png') . '?v=cropped2',
                 ],
                 [
-                    'title' => 'Basic Formula in Microsoft Excel',
+                    'title' => 'Microsoft Excel Basic',
                     'issuer' => 'MySkill',
                     'year' => 'Juli 2026',
                     'badge' => 'Pengolahan Data',
@@ -379,11 +379,20 @@
                 ['name' => 'Laravel', 'category' => 'Framework', 'iconClass' => 'devicon-laravel-original colored'],
                 ['name' => 'MySQL', 'category' => 'Database', 'iconClass' => 'devicon-mysql-original colored'],
                 ['name' => 'Python', 'category' => 'Programming', 'iconClass' => 'devicon-python-plain colored'],
+                ['name' => 'C++', 'category' => 'Programming', 'iconClass' => 'devicon-cplusplus-plain colored'],
+                ['name' => 'ESP32', 'category' => 'IoT Hardware'],
+                ['name' => 'MQTT', 'category' => 'IoT Messaging'],
+                ['name' => 'Firebase Firestore', 'category' => 'Database'],
                 ['name' => 'Figma', 'category' => 'UI/UX Design', 'iconClass' => 'devicon-figma-plain colored'],
                 ['name' => 'Looker Studio', 'category' => 'Visualisasi Data', 'svgIcon' => 'looker'],
                 ['name' => 'Power Apps', 'category' => 'Low-Code App', 'svgIcon' => 'powerapps'],
+                ['name' => 'Dataverse', 'category' => 'Low-Code Database'],
+                ['name' => 'Power Automate', 'category' => 'Workflow Automation'],
                 ['name' => 'SharePoint', 'category' => 'Manajemen Dokumen', 'svgIcon' => 'sharepoint'],
                 ['name' => 'Microsoft Excel', 'category' => 'Pengolahan Data', 'svgIcon' => 'excel'],
+                ['name' => 'Microsoft Word', 'category' => 'Produktivitas'],
+                ['name' => 'Microsoft PowerPoint', 'category' => 'Presentasi'],
+                ['name' => 'Canva', 'category' => 'Desain Visual'],
                 ['name' => 'Git & GitHub', 'category' => 'Version Control', 'iconClass' => 'devicon-git-plain colored'],
                 ['name' => 'VS Code', 'category' => 'Code Editor', 'iconClass' => 'devicon-vscode-plain colored'],
             ];
@@ -393,40 +402,38 @@
                     'period' => 'Agu 2026 — Sekarang',
                     'badge' => 'Digitalisasi Sistem QA',
                     'role' => 'Quality Assurance Digitalization & Application Developer',
-                    'company' => 'PT Umas Jaya Agrotama — Divisi Quality Assurance',
-                    'summary' => 'Memimpin siklus digitalisasi sistem operasional Quality Assurance (Inspeksi, Audit, CAPA, NCR, Complaint, KPI, & 5R) berbasis ekosistem Microsoft 365, Power Platform, dan aplikasi web.',
+                    'company' => 'Great Giant Foods — Lampung Tengah, Lampung',
+                    'summary' => 'Mendukung digitalisasi proses Quality Assurance melalui pengembangan aplikasi dan sistem inspeksi dengan Microsoft Power Platform.',
                     'bullets' => [
-                        'Mengidentifikasi kebutuhan digitalisasi form operasional QA (Inspeksi, Audit, CAPA, NCR, Complaint, KPI, & 5R) serta menyusun roadmap pengembangan aplikasi.',
-                        'Merancang arsitektur database terstruktur (skema tabel, relasi data, standarisasi format, dan pengaturan hak akses pengguna/RBAC) yang terintegrasi dengan Microsoft Power Apps, SharePoint, Excel Online, dan Power Automate.',
-                        'Mengembangkan aplikasi dan dashboard monitoring QA terintegrasi dilengkapi validasi input data untuk menjamin keakuratan, kelengkapan, dan konsistensi data audit.',
-                        'Melaksanakan Functional Testing, evaluasi berkala (progress review), penyempurnaan sistem (final improvement), serta memimpin pelatihan dan pendampingan pengguna (user training & adoption) hingga sistem terimplementasi penuh.',
+                        'Mengidentifikasi kebutuhan digitalisasi pada 7 proses Quality Assurance (Inspeksi, Audit, CAPA, NCR, Complaint, KPI, dan 5R) serta menyusun roadmap pengembangan sistem.',
+                        'Merancang struktur database, validasi dan standardisasi data, serta pengaturan hak akses pengguna (RBAC) untuk 2 inisiatif aplikasi digital QA menggunakan Microsoft Power Apps, Dataverse, SharePoint, Excel Online, dan Power Automate.',
+                        'Mengembangkan dan menyempurnakan sistem inspeksi 5R, K3, dan GMP yang mencakup 80 area, serta aplikasi Personal Hygiene & APD melalui functional testing, debugging, dan pendampingan pengguna.',
                     ],
                     'tags' => ['Microsoft Power Apps', 'SharePoint', 'Power Automate', 'QA Digitalization', 'Database & Dashboard', 'UAT & User Training'],
                 ],
                 [
-                    'period' => 'Okt 2025 — Feb 2026',
-                    'badge' => 'Pengembangan Sistem Web',
-                    'role' => 'Web Developer',
-                    'company' => 'PT Great Giant Pineapple — Lampung Tengah',
-                    'summary' => 'Mengembangkan aplikasi web Dashboard Monitoring Kondisi Mesin Decanter dengan fitur peringatan dini berbasis threshold.',
+                    'period' => 'Agu 2025 — Mar 2026',
+                    'badge' => 'Research Intern — Digital Innovation',
+                    'role' => 'Research Intern — Digital Innovation',
+                    'company' => 'Great Giant Foods — Lampung Tengah, Lampung',
+                    'summary' => 'Merancang dan mengembangkan dashboard monitoring mesin Decanter berbasis web menggunakan Laravel, MySQL, Tailwind CSS, dan Chart.js dengan metode Extreme Programming (XP).',
                     'bullets' => [
-                        'Melakukan analisis kebutuhan pengguna, perancangan UI/UX, pengembangan fitur, dan pengelolaan basis data MySQL.',
-                        'Menerapkan sistem peringatan dini berbasis threshold ketika parameter mesin berada di luar batas yang ditentukan.',
-                        'Menyajikan visualisasi data kondisi mesin agar mudah dipantau secara terstruktur oleh tim operasional.',
-                        'Melakukan pengujian fungsional, User Acceptance Testing (UAT), perbaikan, serta penyusunan dokumentasi sistem.',
+                        'Mengintegrasikan data getaran 3 sumbu (X, Y, Z) dan suhu, serta mengembangkan visualisasi RMS, peringatan berbasis threshold, analisis FFT, dan deteksi anomali.',
+                        'Melaksanakan Black Box Testing dan UAT terhadap 10 responden dengan tingkat penerimaan 91,6%.',
+                        'Mencatat 672 data sensor selama pengujian 20 jam 39 menit.',
                     ],
                     'tags' => ['PHP / Laravel', 'MySQL', 'Threshold Alert', 'UI/UX', 'UAT & Dokumentasi'],
                 ],
                 [
                     'period' => 'Jun 2025 — Jul 2025',
-                    'badge' => 'Magang Industri',
-                    'role' => 'IoT Developer Intern',
-                    'company' => 'PT Great Giant Pineapple — Divisi Digital Innovation',
-                    'summary' => 'Mengembangkan sistem pemantauan data operasional berbasis Internet of Things (IoT) yang terintegrasi dengan dashboard web.',
+                    'badge' => 'IoT Intern — Digital Innovation',
+                    'role' => 'IoT Intern — Digital Innovation',
+                    'company' => 'Great Giant Foods — Lampung Tengah, Lampung',
+                    'summary' => 'Mengembangkan prototipe monitoring vibrasi mesin berbasis ESP32 dan MPU6050 dengan firmware C++ untuk akuisisi getaran 3 sumbu dan suhu.',
                     'bullets' => [
-                        'Mengintegrasikan perangkat sensor dengan aplikasi berbasis web agar hasil pembacaan data dapat tampil melalui dashboard.',
-                        'Mengolah dan menyajikan data sensor ke dalam bentuk visualisasi untuk membantu proses analisis dan monitoring.',
-                        'Melakukan pengujian, dokumentasi, serta penyempurnaan sistem bersama tim Digital Innovation.',
+                        'Mengintegrasikan MQTT, Python, Firebase Firestore, dan SD Card untuk transmisi serta penyimpanan data IoT.',
+                        'Memvalidasi prototipe menggunakan EXTECH Vibration Meter.',
+                        'Mencapai sinkronisasi ulang 100% data offline dan transmisi tanpa kehilangan paket saat jaringan stabil.',
                     ],
                     'tags' => ['IoT Integration', 'Sensor Data', 'Web Dashboard', 'Dokumentasi Sistem'],
                 ],
@@ -435,10 +442,11 @@
                     'badge' => 'Akademik & Laboratorium',
                     'role' => 'Asisten Praktikum Komputer & Pengembangan Perangkat Lunak',
                     'company' => 'Institut Teknologi Sumatera (ITERA) — Lampung Selatan',
-                    'summary' => 'Mendampingi pelaksanaan praktikum komputer dan pengembangan perangkat lunak bagi sekitar 50 mahasiswa.',
+                    'summary' => 'Membimbing mahasiswa dalam 14 materi praktikum komputer dan pengembangan perangkat lunak.',
                     'bullets' => [
-                        'Memberikan penjelasan materi teknis serta membantu mahasiswa menyelesaikan kendala pemrograman dan pengolahan data selama praktikum.',
-                        'Memeriksa dan mengevaluasi tugas praktikum berdasarkan ketentuan pembelajaran serta berkoordinasi dengan dosen pengampu.',
+                        'Membimbing materi dasar komputer, Microsoft Word, Excel, dan pengembangan perangkat lunak.',
+                        'Membantu mahasiswa mengatasi kendala pemrograman dan menyelesaikan tugas praktikum.',
+                        'Mengevaluasi tugas serta berkoordinasi dengan dosen dan asisten untuk kelancaran praktikum.',
                     ],
                     'tags' => ['Rekayasa Perangkat Lunak', 'Asistensi Teknis', 'Evaluasi Tugas', 'Koordinasi Tim'],
                 ],
@@ -447,10 +455,10 @@
             $organizations = [
                 [
                     'period' => 'Mar 2025 — Mei 2026',
-                    'role' => 'Sekretaris Umum (Administration & Operational Coordinator)',
+                    'role' => 'Sekretaris Umum',
                     'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
                     'metric' => '5.000+ Dokumen Dikelola',
-                    'body' => 'Mengelola, memeriksa, dan mengarsipkan sekitar 5.000 dokumen organisasi (surat-menyurat, notulen, proposal, laporan kegiatan) serta mengoordinasikan ketertiban administrasi lintas 5 departemen dan 16 divisi.',
+                    'body' => 'Mengelola dan mengarsipkan lebih dari 5.000 dokumen organisasi, meliputi surat-menyurat, proposal, notulensi rapat, dan laporan kegiatan. Mengoordinasikan administrasi pada 5 departemen dan 16 divisi serta mengawasi standardisasi dokumentasi dan alur kerja.',
                 ],
                 [
                     'period' => 'November 2024',
@@ -460,6 +468,13 @@
                     'body' => 'Mengelola administrasi kegiatan penyambutan dan pengenalan program studi bagi sekitar 260 mahasiswa baru Teknik Informatika, meliputi persuratan, notulen rapat, rekapitulasi informasi, dan laporan akhir.',
                 ],
                 [
+                    'period' => 'Okt 2024 — Jan 2025',
+                    'role' => 'Presidium III Sidang',
+                    'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
+                    'metric' => 'Fasilitasi Persidangan',
+                    'body' => 'Memfasilitasi sidang Musyawarah Kerja HMIF ITERA, mengarahkan diskusi agar terstruktur sesuai agenda, serta mendukung pengambilan keputusan melalui koordinasi jalannya persidangan.',
+                ],
+                [
                     'period' => 'Nov 2023 — Mei 2024',
                     'role' => 'Kepala Divisi Manajemen Acara — Musyawarah Besar',
                     'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
@@ -467,11 +482,11 @@
                     'body' => 'Merancang jadwal kegiatan, mengatur alur jalannya sidang permusyawaratan, dan mengoordinasikan tim operasional di lapangan.',
                 ],
                 [
-                    'period' => 'Agu 2023 — Des 2023',
+                    'period' => 'Mei 2024 — Des 2024',
                     'role' => 'Staff Kaderisasi',
                     'org' => 'Himpunan Mahasiswa Informatika (HMIF) ITERA',
                     'metric' => '200+ Peserta Kegiatan',
-                    'body' => 'Mendukung perencanaan dan pelaksanaan program kaderisasi bagi sekitar 200 mahasiswa baru, termasuk penyusunan jadwal, pembagian tugas, dan koordinasi pelatihan/workshop.',
+                    'body' => 'Berkontribusi dalam program rekrutmen dan pengembangan anggota melalui pelatihan, workshop, serta kegiatan kaderisasi, termasuk pembinaan sekitar 200 mahasiswa baru.',
                 ],
             ];
         @endphp
@@ -518,7 +533,7 @@
                     <div class="ek-hero-left">
                         <div class="ek-badge-glow reveal-up">
                             <span class="ek-status-dot" aria-hidden="true"></span>
-                            <span>S1 Teknik Informatika ITERA &bull; Terbuka untuk Peluang Kerja</span>
+                            <span>S1 Teknik Informatika ITERA &bull; QA Digitalization &amp; Application Developer</span>
                         </div>
 
                         <h1 class="ek-hero-title reveal-up">
@@ -531,7 +546,7 @@
                         </p>
 
                         <p class="ek-hero-desc reveal-up">
-                            Berpengalaman merancang dan mengembangkan aplikasi berbasis web, <strong>dashboard monitoring operasional</strong>, serta sistem evaluasi kepatuhan di lingkungan industri. Terbiasa menangani analisis kebutuhan pengguna, perancangan UI/UX, pengelolaan basis data MySQL, pengujian (UAT), hingga dokumentasi sistem.
+                            Lulusan S1 Teknik Informatika dengan pengalaman mengembangkan aplikasi berbasis web, <strong>dashboard monitoring operasional</strong>, dan sistem inspeksi kepatuhan untuk mendukung digitalisasi proses bisnis industri. Terlibat dalam proses end-to-end, mulai dari analisis kebutuhan pengguna dan perancangan UI/UX hingga implementasi, integrasi basis data, pengujian fungsional, UAT, dan dokumentasi teknis.
                         </p>
 
                         <div class="ek-tech-pills reveal-up" aria-label="Keahlian Teknologi">
@@ -554,6 +569,9 @@
                         <div class="ek-social-icons reveal-up" aria-label="Tautan Kontak">
                             <a href="https://github.com/Silvok" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub: github.com/Silvok">
                                 <svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.05-.85 1.65-.18.6-.23 1.23-.15 1.85v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/silvaoktariaputri" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn: linkedin.com/in/silvaoktariaputri">
+                                <svg viewBox="0 0 24 24"><path d="M6.5 9.5V18M6.5 6.5v.01M10.5 18v-4.25a2.25 2.25 0 0 1 4.5 0V18M10.5 10v8"/></svg>
                             </a>
                             <a href="{{ $waUrl }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp: +62 878-2572-9377">
                                 <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -599,13 +617,13 @@
                             <span class="ek-hello">Perkenalkan, saya</span>
                             <h3>Silva Oktaria Putri, S.Kom.</h3>
                             <p>
-                                Saya merupakan lulusan <strong>S1 Teknik Informatika Institut Teknologi Sumatera (ITERA)</strong> tahun 2026 (IPK 3,32/4,00) dengan pengalaman pengembangan aplikasi web, dashboard monitoring operasional, sistem inspeksi kepatuhan, serta integrasi perangkat IoT di <strong>PT Great Giant Pineapple</strong> dan <strong>PT Umas Jaya Agrotama</strong>.
+                                Saya merupakan lulusan <strong>S1 Teknik Informatika Institut Teknologi Sumatera (ITERA)</strong> tahun 2026 (IPK 3,32/4,00) dengan pengalaman pengembangan aplikasi web, dashboard monitoring operasional, sistem inspeksi kepatuhan, dan integrasi IoT di lingkungan industri.
                             </p>
                             <p>
-                                Dalam mengerjakan sebuah sistem, saya terbiasa terlibat dari tahap awal hingga akhir: mulai dari menggali kebutuhan pengguna di lapangan, merancang tampilan antarmuka (UI/UX) di Figma, mengimplementasikan fitur aplikasi dan basis data MySQL, melaksanakan pengujian fungsional serta <em>User Acceptance Testing (UAT)</em>, hingga menyusun dokumentasi teknis.
+                                Saya terbiasa terlibat dalam pengembangan sistem secara end-to-end, mulai dari analisis kebutuhan pengguna, perancangan UI/UX, implementasi fitur, integrasi basis data, hingga pengujian fungsional, <em>User Acceptance Testing (UAT)</em>, dan dokumentasi teknis. Keahlian saya mencakup PHP, Laravel, JavaScript, MySQL, Microsoft Power Platform, serta integrasi IoT dan visualisasi data.
                             </p>
                             <p>
-                                Selain pengalaman teknis, peran saya sebagai <strong>Sekretaris Umum HMIF ITERA</strong> yang mengelola sekitar 5.000 dokumen organisasi lintas 5 departemen dan 16 divisi membentuk kebiasaan kerja yang rapi, terstruktur, dan komunikatif dalam berkoordinasi dengan tim.
+                                Selain pengalaman teknis, peran saya sebagai <strong>Sekretaris Umum HMIF ITERA</strong> yang mengelola lebih dari 5.000 dokumen organisasi lintas 5 departemen dan 16 divisi membentuk kebiasaan kerja yang rapi, terstruktur, dan komunikatif dalam berkoordinasi dengan tim.
                             </p>
 
                             <div class="ek-about-actions">
@@ -707,7 +725,7 @@
                         <div class="ek-section-head">
                             <span class="ek-section-label">02 / REKAM JEJAK</span>
                             <h2>Pengalaman Kerja &amp; Organisasi</h2>
-                            <p class="ek-head-sub">Riwayat kerja di PT Umas Jaya Agrotama, PT Great Giant Pineapple, asistensi praktikum di ITERA, serta kepengurusan di HMIF ITERA.</p>
+                            <p class="ek-head-sub">Pengalaman di Great Giant Foods, pengembangan sistem untuk proses Quality Assurance, asistensi praktikum di ITERA, serta kepengurusan di HMIF ITERA.</p>
                         </div>
 
                         <div class="ek-exp-switcher" role="tablist">
@@ -914,6 +932,8 @@
                                             <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><circle cx="14" cy="8" r="5" fill="#0284C7"/><circle cx="9" cy="13" r="5.5" fill="#0EA5E9"/><circle cx="14.5" cy="16.5" r="4" fill="#38BDF8"/></svg>
                                         @elseif (($tech['svgIcon'] ?? '') === 'excel')
                                             <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#16A34A"/><path d="M12 3H17.5C18.88 3 20 4.12 20 5.5V18.5C20 19.88 18.88 21 17.5 21H12V3Z" fill="#22C55E"/><path d="M7.5 8.5L12.5 15.5M12.5 8.5L7.5 15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+                                        @else
+                                            <strong class="ek-custom-icon icon-blue">{{ strtoupper(substr($tech['name'], 0, 2)) }}</strong>
                                         @endisset
                                     </div>
                                     <h4>{{ $tech['name'] }}</h4>
@@ -933,14 +953,14 @@
                     <div class="ek-section-head reveal-up">
                         <span class="ek-section-label">04 / KONTAK</span>
                         <h2>Hubungi Saya</h2>
-                        <p class="ek-head-sub">Terbuka untuk diskusi peluang kerja pada posisi Software Developer, Web Developer, UI/UX, System Documentation, maupun Project Support.</p>
+                        <p class="ek-head-sub">Terbuka untuk diskusi peluang kerja pada posisi Application Developer, QA Digitalization, Software Developer, Web Developer, UI/UX, maupun Project Support.</p>
                     </div>
 
                     <div class="ek-contact-grid">
                         <!-- Left Card: Direct Contact Channels -->
                         <div class="ek-contact-card reveal-up">
                             <h3>Saluran Kontak Resmi</h3>
-                            <p>Anda dapat menghubungi saya langsung melalui WhatsApp, email, atau mengunduh dokumen CV lengkap di bawah ini.</p>
+                            <p>Anda dapat menghubungi saya melalui WhatsApp, email, LinkedIn, atau mengunduh dokumen CV lengkap di bawah ini.</p>
 
                             <div class="ek-connect-list">
                                 <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="ek-connect-item">
@@ -972,6 +992,17 @@
                                     <div>
                                         <strong>Profil GitHub</strong>
                                         <span>github.com/Silvok</span>
+                                    </div>
+                                    <span class="ek-stat-arrow">&nearr;</span>
+                                </a>
+
+                                <a href="https://www.linkedin.com/in/silvaoktariaputri" target="_blank" rel="noopener" class="ek-connect-item">
+                                    <div class="ek-connect-icon icon-blue">
+                                        <svg viewBox="0 0 24 24"><path d="M6.5 9.5V18M6.5 6.5v.01M10.5 18v-4.25a2.25 2.25 0 0 1 4.5 0V18M10.5 10v8"/></svg>
+                                    </div>
+                                    <div>
+                                        <strong>Profil LinkedIn</strong>
+                                        <span>linkedin.com/in/silvaoktariaputri</span>
                                     </div>
                                     <span class="ek-stat-arrow">&nearr;</span>
                                 </a>
