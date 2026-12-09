@@ -380,19 +380,19 @@
                 ['name' => 'MySQL', 'category' => 'Database', 'iconClass' => 'devicon-mysql-original colored'],
                 ['name' => 'Python', 'category' => 'Programming', 'iconClass' => 'devicon-python-plain colored'],
                 ['name' => 'C++', 'category' => 'Programming', 'iconClass' => 'devicon-cplusplus-plain colored'],
-                ['name' => 'ESP32', 'category' => 'IoT Hardware'],
-                ['name' => 'MQTT', 'category' => 'IoT Messaging'],
-                ['name' => 'Firebase Firestore', 'category' => 'Database'],
+                ['name' => 'ESP32', 'category' => 'IoT Hardware', 'svgIcon' => 'esp32'],
+                ['name' => 'MQTT', 'category' => 'IoT Messaging', 'svgIcon' => 'mqtt'],
+                ['name' => 'Firebase Firestore', 'category' => 'Database', 'svgIcon' => 'firestore'],
                 ['name' => 'Figma', 'category' => 'UI/UX Design', 'iconClass' => 'devicon-figma-plain colored'],
                 ['name' => 'Looker Studio', 'category' => 'Visualisasi Data', 'svgIcon' => 'looker'],
                 ['name' => 'Power Apps', 'category' => 'Low-Code App', 'svgIcon' => 'powerapps'],
-                ['name' => 'Dataverse', 'category' => 'Low-Code Database'],
-                ['name' => 'Power Automate', 'category' => 'Workflow Automation'],
+                ['name' => 'Dataverse', 'category' => 'Low-Code Database', 'svgIcon' => 'dataverse'],
+                ['name' => 'Power Automate', 'category' => 'Workflow Automation', 'svgIcon' => 'powerautomate'],
                 ['name' => 'SharePoint', 'category' => 'Manajemen Dokumen', 'svgIcon' => 'sharepoint'],
                 ['name' => 'Microsoft Excel', 'category' => 'Pengolahan Data', 'svgIcon' => 'excel'],
-                ['name' => 'Microsoft Word', 'category' => 'Produktivitas'],
-                ['name' => 'Microsoft PowerPoint', 'category' => 'Presentasi'],
-                ['name' => 'Canva', 'category' => 'Desain Visual'],
+                ['name' => 'Microsoft Word', 'category' => 'Produktivitas', 'svgIcon' => 'word'],
+                ['name' => 'Microsoft PowerPoint', 'category' => 'Presentasi', 'svgIcon' => 'powerpoint'],
+                ['name' => 'Canva', 'category' => 'Desain Visual', 'svgIcon' => 'canva'],
                 ['name' => 'Git & GitHub', 'category' => 'Version Control', 'iconClass' => 'devicon-git-plain colored'],
                 ['name' => 'VS Code', 'category' => 'Code Editor', 'iconClass' => 'devicon-vscode-plain colored'],
             ];
@@ -932,6 +932,22 @@
                                             <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><circle cx="14" cy="8" r="5" fill="#0284C7"/><circle cx="9" cy="13" r="5.5" fill="#0EA5E9"/><circle cx="14.5" cy="16.5" r="4" fill="#38BDF8"/></svg>
                                         @elseif (($tech['svgIcon'] ?? '') === 'excel')
                                             <svg viewBox="0 0 24 24" width="34" height="34" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#16A34A"/><path d="M12 3H17.5C18.88 3 20 4.12 20 5.5V18.5C20 19.88 18.88 21 17.5 21H12V3Z" fill="#22C55E"/><path d="M7.5 8.5L12.5 15.5M12.5 8.5L7.5 15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'esp32')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M11 7v4m6-4v4m6-4v4m6-4v4M11 29v4m6-4v4m6-4v4m6-4v4M7 11h4m-4 6h4m-4 6h4m22-12h4m-4 6h4m-4 6h4" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/><rect x="10" y="10" width="20" height="20" rx="4" fill="#1E293B" stroke="#FB923C" stroke-width="2"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#F97316"/><circle cx="20" cy="20" r="2" fill="#FFF7ED"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'mqtt')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="4" fill="#7C3AED"/><circle cx="8" cy="11" r="3.5" fill="#A78BFA"/><circle cx="32" cy="11" r="3.5" fill="#A78BFA"/><circle cx="8" cy="29" r="3.5" fill="#A78BFA"/><circle cx="32" cy="29" r="3.5" fill="#A78BFA"/><path d="m11 13 6 5m12-5-6 5m-12 9 6-5m12 5-6-5" stroke="#C4B5FD" stroke-width="2.5" stroke-linecap="round"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'firestore')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M18 4c1.7 5.5-2.7 7.7-2.7 12.1-2.8-1-4.1-4-4.1-4C5.7 20 9 29.7 16 34c-1.6-6.8 2.3-9.2 4.1-12.5 3.1 3.2 4.4 6.4 4.2 12.1 7.3-3.1 11-11.2 7.6-18.7-1.6 3-4.1 4.4-6.2 4.8C26.4 12.1 22.2 7 18 4Z" fill="#FF9100"/><path d="M19.8 21.5c-1.4 2.6-3.8 4.2-3.8 8.2 2.8 1.2 5.7 1.1 8.3-.1.2-3.5-1.1-5.8-4.5-8.1Z" fill="#FFC400"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'dataverse')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M8 13.5 20 6l12 7.5-12 7-12-7Z" fill="#7C3AED"/><path d="M8 20 20 13l12 7-12 7-12-7Z" fill="#2563EB"/><path d="m8 26.5 12-7 12 7L20 34l-12-7.5Z" fill="#06B6D4"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'powerautomate')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M7 9.5 19 4l13 7-12 6.5L7 9.5Z" fill="#7C3AED"/><path d="m7 9.5 13 8v17L7 27V9.5Z" fill="#2563EB"/><path d="m20 17.5 12-6.5v13L20 34V17.5Z" fill="#38BDF8"/><path d="m13 13.5 7 4 7-3.8" stroke="#EDE9FE" stroke-width="2"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'word')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M16 5h14l5 5v25H16V5Z" fill="#185ABD"/><path d="M30 5v6h5" fill="#8AB4F8"/><path d="M5 11h19v19H5z" fill="#2B7CD3"/><path d="m9 16 2.2 10h2l1.5-6.2 1.5 6.2h2L20 16h-2.1l-1 6.6-1.5-6.6h-1.6l-1.5 6.6-1-6.6H9Z" fill="#FFF"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'powerpoint')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><path d="M21 5a14 14 0 1 1-13.6 17H21V5Z" fill="#ED6C47"/><path d="M23 7v12h12A14 14 0 0 0 23 7Z" fill="#FF8F6B"/><rect x="5" y="13" width="20" height="17" rx="2.5" fill="#C43E1C"/><path d="M11 17h4.2c2.6 0 4.1 1.3 4.1 3.4s-1.5 3.5-4.1 3.5h-1.7V27H11V17Zm4 5c1.1 0 1.7-.5 1.7-1.5S16.1 19 15 19h-1.5v3H15Z" fill="#FFF"/></svg>
+                                        @elseif (($tech['svgIcon'] ?? '') === 'canva')
+                                            <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true"><defs><linearGradient id="canva-gradient" x1="5" y1="8" x2="35" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#00C4CC"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><path d="M28.5 13.5c-2.1-2.1-5.1-3.2-8.4-3.2-7 0-12 4.7-12 10.4 0 5 3.7 8.5 8.4 8.5 3.2 0 6.1-1.4 8-3.6l-2.6-2.1c-1.2 1.4-2.9 2.2-4.9 2.2-2.7 0-4.7-2-4.7-5 0-3.6 3.2-6.8 7.6-6.8 2.2 0 4.2.8 5.7 2.3l2.9-2.7Z" fill="url(#canva-gradient)"/><path d="M27.3 17.6c-2.9 0-5.2 2.5-5.2 5.6 0 2.2 1.3 3.9 3.3 3.9 1.5 0 2.7-.9 3.7-2.5l-.5 2.3h3.8l1.8-9h-3.8l-.4 2.1c-.3-1.5-1.3-2.4-2.7-2.4Zm-.2 6.6c-.7 0-1.1-.6-1.1-1.4 0-1.1.6-2 1.4-2 .7 0 1.1.6 1.1 1.4 0 1.1-.6 2-1.4 2Z" fill="#00C4CC"/></svg>
                                         @else
                                             <strong class="ek-custom-icon icon-blue">{{ strtoupper(substr($tech['name'], 0, 2)) }}</strong>
                                         @endisset

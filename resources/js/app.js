@@ -174,6 +174,28 @@ const updateScrollState = () => {
         header.classList.toggle('is-scrolled', scrollTop > 16);
     }
 
+    if (sections.length > 0 && navLinks.length > 0) {
+        const activationPoint = header ? header.getBoundingClientRect().height + 24 : 96;
+        const atPageEnd = scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        let activeSection = sections[0];
+
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top > activationPoint) {
+                break;
+            }
+
+            activeSection = section;
+        }
+
+        if (atPageEnd) {
+            activeSection = sections[sections.length - 1];
+        }
+
+        navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${activeSection.id}`);
+        });
+    }
+
     if (!prefersReducedMotion) {
         const parallaxProgress = Math.min(scrollTop / Math.max(window.innerHeight, 1), 1);
         const ambientOffset = `${Math.max(scrollTop, 0) * -0.025}px`;
@@ -214,27 +236,6 @@ document.addEventListener('click', (event) => {
 window.addEventListener('scroll', updateScrollState, { passive: true });
 window.addEventListener('resize', updateScrollState, { passive: true });
 updateScrollState();
-
-if (sections.length > 0 && navLinks.length > 0) {
-    const navObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) {
-                    return;
-                }
-
-                const activeId = entry.target.id;
-
-                navLinks.forEach((link) => {
-                    link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
-                });
-            });
-        },
-        { threshold: 0.25, rootMargin: '-20% 0px -55% 0px' },
-    );
-
-    sections.forEach((section) => navObserver.observe(section));
-}
 
 // Portfolio Showcase 3 Giant Glass Tabs (Projects | Certificates | Tech Stack)
 const showcaseTabs = Array.from(document.querySelectorAll('[data-showcase-tab]'));
